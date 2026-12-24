@@ -1,9 +1,10 @@
+"""Build TurboBlade_Lab.html, the page as one file, from the sources in web/."""
 import base64
 import json
 import re
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 web = root / 'web'
 html = (web / 'template.html').read_text(encoding='utf-8')
 
@@ -24,7 +25,7 @@ theme_css = (':root{' + css_vars(palette['schemes']['light']) + ';' + splash + '
 html = html.replace('/*THEME_VARS*/', theme_css)
 
 # The version shown on the splash comes from version.py.
-version = re.search(r"APP_VERSION\s*=\s*'([^']+)'", (root / 'version.py').read_text(encoding='utf-8')).group(1)
+version = re.search(r"APP_VERSION\s*=\s*'([^']+)'", (root / 'turboblade/version.py').read_text(encoding='utf-8')).group(1)
 
 
 # Brand images are inlined as data URIs so that the single-file page works offline.

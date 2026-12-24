@@ -5,10 +5,10 @@ import copy
 import math
 import numpy as np
 import pytest
-import blade_core as core
-import manufacturing as mf
-import passage_regions as pr
-import runner_cone as rc
+from turboblade import blade_core as core
+from turboblade import manufacturing as mf
+from turboblade import passage_regions as pr
+from turboblade import runner_cone as rc
 
 pytestmark = pytest.mark.cad
 cq = pytest.importorskip('cadquery')

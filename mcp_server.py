@@ -9,9 +9,9 @@ The host supplies the agent/harness/model. Legacy blade exports remain synchrono
 from __future__ import annotations
 import json,os,sys,traceback
 import urllib.error,urllib.parse,urllib.request
-import blade_core as core
-import commands
-import service
+from turboblade import blade_core as core
+from turboblade import commands
+from turboblade import service
 
 STR={'type':'string'}
 def schema(properties,required=()):return {'type':'object','properties':properties,'required':list(required),'additionalProperties':False}
@@ -147,7 +147,8 @@ def call_tool(name,args):
     if c['kind']=='service':
         # app.py owns these functions (shared with its HTTP routes); importing it
         # registers them without starting a server.
-        import app,ui_bridge
+        import app
+        from turboblade import ui_bridge
         if name not in ui_bridge.LOCAL_SERVICES:raise core.DesignError('Service command has no handler: '+name)
         data=ui_bridge.LOCAL_SERVICES[name](args)
     else:data=forward(name,args)

@@ -3,9 +3,9 @@ from __future__ import annotations
 import copy, datetime, hashlib, json, os, re, threading, time, uuid, zipfile
 from pathlib import Path
 from typing import Any
-import blade_core as core
+from turboblade import blade_core as core
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 WORKSPACE=Path(os.environ.get('TURBOBLADE_WORKSPACE',str(ROOT/'workspace'))).resolve()
 LOCK=threading.RLock()
 
@@ -65,13 +65,14 @@ def export_design(design_id:str,kind:str='blade')->dict:
         with LOCK:
             metrics=core.export_step(d,folder/'geometry.step',kind)
             import cadquery as cq
+            from turboblade import hydraulics
             sh=cq.importers.importStep(str(folder/'geometry.step')).val()
             verts,tri=tessellate_mm(sh,.25,.16)
         preview={'vertices':[list(v) for v in verts],'triangles':[list(t) for t in tri],
                  'kind':kind,'source':'STEP re-import tessellation','design_id':design_id}
         manifest={'app':'TurboBlade Lab','version':core.VERSION,'created_utc':now(),'design_id':design_id,
             'kind':kind,'units':'mm','axis':'+Z','cad':metrics,'geometry_screen':core.validate(d),
-            'assumed_hydraulics':__import__('hydraulics').calculate(d),
+            'assumed_hydraulics':hydraulics.calculate(d),
             'elapsed_seconds':time.monotonic()-started,'external_cad_import_tested':False,'cfd_run':False,
             'fluid_domain_note':fluid_note(d,kind)}
         write_json(folder/'design.json',d);write_json(folder/'manifest.json',manifest);write_json(folder/'preview.json',preview)
@@ -160,10 +161,11 @@ FACE_TAGS=('periodic_a','periodic_b','blade','hub','shroud','inlet','outlet','ou
 
 def _wall_lines(d):
     """[z, r] samples of the hub and the shroud wall from the inlet end to the outlet end, with both region sides."""
-    import numpy as np, runner_solid as rs
+    import numpy as np
+    from turboblade import runner_solid as rs
     hub=rs.wall_path(d,'hub');shroud=rs.wall_path(d,'shroud')
     if d.get('runner_cone',{}).get('enabled'):
-        import runner_cone
+        from turboblade import runner_cone
         hub=np.vstack([hub,np.asarray(runner_cone.sample(d),float)[:,:2]])
     return hub,shroud
 
@@ -181,7 +183,7 @@ def classify_faces(d:dict,shape,role:str,pitch_deg:float|None)->list:
     from OCP.GeomAbs import GeomAbs_Plane,GeomAbs_Cylinder,GeomAbs_Cone,GeomAbs_Sphere,GeomAbs_Torus,GeomAbs_SurfaceOfRevolution
     from OCP.GProp import GProp_GProps
     from OCP.BRepGProp import BRepGProp
-    import periodic_sheet as ps
+    from turboblade import periodic_sheet as ps
     faces=shape.Faces();n=len(faces);area=np.zeros(n);cen=np.zeros((n,3));tags=[None]*n
     for k,f in enumerate(faces):
         p=GProp_GProps();BRepGProp.SurfaceProperties_s(f.wrapped,p,1e-6);c=p.CentreOfMass();area[k]=p.Mass();cen[k]=(c.X(),c.Y(),c.Z())
@@ -250,19 +252,19 @@ def artifact_path(job_id:str,filename:str)->Path:
 
 
 def velocity_triangles(design_id:str)->dict:
-    import hydraulics
+    from turboblade import hydraulics
     result=hydraulics.calculate(get_design(design_id))
     return {'design_id':design_id,'result':result}
 
 def fit_edge_angles(design_id:str,reason:str='explicit flow-angle fit')->dict:
-    import hydraulics
+    from turboblade import hydraulics
     result=hydraulics.fit_edge_angles(get_design(design_id))
     saved=save_design(result['design'],reason,parent=design_id)
     return {**saved,'changes':result['changes'],'hydraulics_before':result['before'],'hydraulics_after':result['after']}
 
 
 def clearance_check(design_id: str) -> dict:
-    from manufacturing import cad_clearance
+    from turboblade.manufacturing import cad_clearance
     with LOCK:
         result=cad_clearance(get_design(design_id))
     audit('cad_clearance',{'design_id':design_id,'minimum_distance_mm':result['minimum_distance_mm']})

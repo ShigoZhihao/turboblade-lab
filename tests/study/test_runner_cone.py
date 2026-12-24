@@ -2,10 +2,10 @@ import copy,json,shutil,subprocess
 from pathlib import Path
 import numpy as np
 import pytest
-import blade_core as core
-import hydraulics
-import runner_cone as rc
-import service
+from turboblade import blade_core as core
+from turboblade import hydraulics
+from turboblade import runner_cone as rc
+from turboblade import service
 from study import planning
 from study.models import ProjectInput
 

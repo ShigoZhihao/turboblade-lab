@@ -61,7 +61,7 @@ fs.writeFileSync(inp,JSON.stringify(cases.map(c=>({design:c.design,wall:c.wall||
 const script=[
  'import json,sys',
  'sys.path.insert(0,sys.argv[2])',
- 'import blade_core as core, wall_solids as ws, runner_solid as rs',
+ 'from turboblade import blade_core as core, wall_solids as ws, runner_solid as rs',
  'out=[]',
  'for c in json.load(open(sys.argv[1])):',
  '    r={}',

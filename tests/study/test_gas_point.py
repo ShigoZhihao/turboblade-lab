@@ -5,8 +5,8 @@ import copy,json,math,subprocess
 from pathlib import Path
 import numpy as np
 import pytest
-import blade_core as core
-import hydraulics as H
+from turboblade import blade_core as core
+from turboblade import hydraulics as H
 from study.planning import identities
 
 ROOT=Path(__file__).resolve().parents[2]

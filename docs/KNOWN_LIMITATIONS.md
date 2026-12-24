@@ -25,7 +25,7 @@ Read it before you give a STEP file to another person or use it for real work.
 - The 3-D preview was not tested with real graphics hardware.
 - The page is a local server on `127.0.0.1`. It checks origin and host, but it has no login. Use it only on your own computer. Do not make it reachable from a network.
   The size limits on requests are not a full protection against heavy use.
-- The MCP interface (control from another program) was tested with its own test client over standard input and output. A test with an official client library was not made.
+- The MCP interface (control from another program) was tested with its own test client over standard input and output, and on Windows 11 with one agent program that read the open design and changed the number of blades. Other agent programs and the official client libraries were not tested.
   MCP "annotations" are hints. The service itself enforces the rules. See [MCP](MCP.md).
 
 ## Not in the tool

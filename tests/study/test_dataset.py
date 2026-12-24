@@ -5,7 +5,7 @@ import copy,json
 from pathlib import Path
 import pytest
 from pydantic import ValidationError
-import blade_core as core
+from turboblade import blade_core as core
 from study import engine,store,datasets
 from study.models import RecordResult
 

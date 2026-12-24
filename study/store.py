@@ -10,8 +10,8 @@ import re
 import sqlite3
 import time
 from pathlib import Path
-import service
-import blade_core as core
+from turboblade import service
+from turboblade import blade_core as core
 from .planning import clean_json
 
 SCHEMA='''

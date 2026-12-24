@@ -1,8 +1,8 @@
 """Test helper: add explicit hub and shroud solids (start shapes) to a design.
 Importable from tests in tests/study because that folder has no __init__.py (pytest puts it on sys.path)."""
 import copy
-import blade_core as core
-import wall_solids as ws
+from turboblade import blade_core as core
+from turboblade import wall_solids as ws
 
 def with_solids(d,hub=True,shroud='auto'):
     """Copy of d with hub_solid = the hub start shape (hub=True) and shroud_solid = the shroud start shape

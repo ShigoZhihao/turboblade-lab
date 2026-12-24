@@ -3,10 +3,10 @@ import copy,json,subprocess
 from pathlib import Path
 import numpy as np
 import pytest
-import blade_core as core
+from turboblade import blade_core as core
 
 ROOT=Path(__file__).resolve().parents[2]
-PRESETS=json.loads((ROOT/'presets.json').read_text(encoding='utf-8'))
+PRESETS=json.loads((ROOT/'turboblade/presets.json').read_text(encoding='utf-8'))
 SPANS=[0,.5,1]
 
 def naca(clip=None):

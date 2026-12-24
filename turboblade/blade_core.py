@@ -7,7 +7,7 @@ import copy, hashlib, json, math
 from pathlib import Path
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator
-from version import APP_VERSION as VERSION, GEOMETRY_SCHEMA_VERSION as SCHEMA_VERSION
+from turboblade.version import APP_VERSION as VERSION, GEOMETRY_SCHEMA_VERSION as SCHEMA_VERSION
 class DesignError(ValueError): pass
 
 def _finite(a, name):
@@ -83,7 +83,7 @@ def migrate(data):
               'enabled':False,'example_only':False,'flow_m3s':.02,'speed_rpm':1500.,'head_m':5.,'eta_h':.90,
               'rho_kgm3':1000.,'gravity_ms2':9.80665,'closure':'pump_inlet_swirl','swirl_le_ms':0.,'swirl_te_ms':0.,
               'swirl_law':'free_vortex','open_area_fraction':[1.,1.], 'incidence_target_deg':0.,'deviation_target_deg':0.}}
-        from manufacturing import defaults as mfg_defaults
+        from turboblade.manufacturing import defaults as mfg_defaults
         defaults.update(mfg_defaults())
         for k,v in defaults.items(): d.setdefault(k,copy.deepcopy(v))
         if 'side1' not in d or 'side2' not in d:
@@ -161,23 +161,23 @@ def normalize(data):
     if d['mode']=='sides' and d['splitters']: raise DesignError('Splitters in direct-sides mode are not supported in 0.2; keep Ang/Thk mode.')
     # Regions first: the cone screen reads the outlet shroud side of present regions.
     if 'passage_regions' in d:
-        import passage_regions
+        from turboblade import passage_regions
         d['passage_regions']=passage_regions.validate(d)
     if 'runner_cone' in d:
-        import runner_cone
+        from turboblade import runner_cone
         d['runner_cone']=runner_cone.validate(d)
     # Hub solid, then shroud solid: they read the regions and the cone, and the second checks the overlap.
     for key in ('hub_solid','shroud_solid'):
         if key in d:
-            import wall_solids
+            from turboblade import wall_solids
             d[key]=wall_solids.validate(d,key)
-    from manufacturing import validate_settings
+    from turboblade.manufacturing import validate_settings
     validate_settings(d)
     # Hydraulic input validity is independent of whether it is enabled.
-    from hydraulics import validate_point
+    from turboblade.hydraulics import validate_point
     d['design_point']=validate_point(d['design_point'])
     if 'gas' in d:
-        from hydraulics import validate_gas
+        from turboblade.hydraulics import validate_gas
         d['gas']=validate_gas(d)
     return d
 
@@ -565,7 +565,7 @@ def cone_edges(d):
     """Exact meridional cone edges in the XZ plane (x = r): the Bezier from P0 (hub outlet) to the cone end,
     plus the disc line to the axis for a flat tip. Returns (edges, axis point at the cone end)."""
     import cadquery as cq
-    import runner_cone
+    from turboblade import runner_cone
     cp=runner_cone.control_points(d);V=lambda p:cq.Vector(float(p[1]),0,float(p[0]))
     edges=[cq.Edge.makeBezier([V(p) for p in cp])];z_end=float(cp[-1,0])
     if d['runner_cone']['tip']=='flat':edges.append(cq.Edge.makeLine(V(cp[-1]),V((z_end,0.))))
@@ -574,7 +574,7 @@ def cone_edges(d):
 def make_cone_body(d):
     """Solid cone: revolve of the cone curve, the axis and the radial line at P0 (stock side of the cone)."""
     import cadquery as cq
-    import runner_cone
+    from turboblade import runner_cone
     p0=runner_cone.control_points(d)[0];edges,tip=cone_edges(d)
     base=cq.Vector(0,0,float(p0[0]))
     edges+=[cq.Edge.makeLine(tip,base),cq.Edge.makeLine(base,cq.Vector(float(p0[1]),0,float(p0[0])))]
@@ -585,7 +585,7 @@ def make_cone_body(d):
 def make_envelope(data):
     import cadquery as cq
     d=normalize(data);validate(d)
-    import passage_regions
+    from turboblade import passage_regions
     def points(k):return [cq.Vector(float(r),0,float(z)) for z,r in mer_curve(d[k],np.linspace(0,1,81),d['meridional_types'][k])]
     h=points('hub');s=points('shroud')
     ends=passage_regions.envelope_inputs(d)
@@ -625,7 +625,7 @@ def make_envelope(data):
 
 def envelope_features(d):
     """Report entries for the optional meridional shape keys of the envelope-based kinds."""
-    import runner_cone
+    from turboblade import runner_cone
     out={}
     if runner_cone.geometric(d):
         cp=runner_cone.control_points(d)
@@ -646,7 +646,7 @@ def make_cad(data,kind='blade'):
         shape=cq.Compound.makeCompound([b['shape'] for b in bodies]);shape.tb_features=report;shape.tb_bodies=bodies
         return shape
     if kind in ('assembly','fluid','fluid_sector'):
-        from manufacturing import make_assembly_and_fluid
+        from turboblade.manufacturing import make_assembly_and_fluid
         return make_assembly_and_fluid(d,kind)
     if kind=='envelope':
         shape=make_envelope(d);shape.tb_features=envelope_features(d)
@@ -708,7 +708,7 @@ def export_bodies(data,choice):
     """Named bodies of an export choice, as the STEP file and the preview hold them. For fluid and solid together
     a general fuse splits both at their contact, so the two bodies share their interface faces (same B-rep faces)."""
     import cadquery as cq
-    from manufacturing import make_export_bodies
+    from turboblade.manufacturing import make_export_bodies
     bodies,report=make_export_bodies(data,choice)
     if len(bodies)>1:
         from OCP.BOPAlgo import BOPAlgo_Builder

@@ -1,12 +1,20 @@
-# TurboBlade Lab 0.1.0
+<p align="center"><img src="web/brand/icon-192.png" alt="" width="96"></p>
+<h1 align="center">TurboBlade Lab</h1>
+<p align="center">Design turbomachinery blades on your own computer and export them as STEP files.</p>
+<p align="center">
+  <a href="#start-in-3-steps">Quick start</a> |
+  <a href="#documentation">Documentation</a> |
+  <a href="CONTRIBUTING.md">Contributing</a> |
+  <a href="https://github.com/ShigoZhihao/turboblade-lab/releases">Releases</a>
+</p>
 
-TurboBlade Lab is a design tool for turbomachinery blades.
+![Main window of TurboBlade Lab with a Francis turbine runner](docs/images/main-window.png)
+
+TurboBlade Lab is a design tool for turbomachinery blades: pumps, fans, compressors and turbines.
 It runs on your own computer and opens in your web browser.
 You set a 1-D design point, shape the blade, and export the geometry as a STEP file.
 (A 1-D design point is a short calculation of flow rate, speed and head. It gives the flow angles at the blade edges.)
 (STEP is a standard file format for 3-D solid shapes. CAD and CFD meshing programs can read it.)
-
-![Main window](docs/images/main-window.png)
 
 ## Who it is for
 
@@ -34,7 +42,7 @@ macOS and Linux are not tested for 0.1.0. The script `start_macos_linux.sh` is i
 
 Open **Design point**, then the list **Start from example**. The list has these 12 examples:
 
-| Name in the list | Key in `presets.json` |
+| Name in the list | Key in `turboblade/presets.json` |
 |---|---|
 | Radial Pump | `radial_pump` |
 | Mixed Flow | `mixed_flow` |
@@ -51,7 +59,17 @@ Open **Design point**, then the list **Start from example**. The list has these 
 
 The examples show how the tool works. They are not validated designs.
 
-## More documents
+## Use it with an AI agent
+
+TurboBlade Lab has a built-in MCP server.
+(MCP, the Model Context Protocol, is a standard way for an AI agent to use a tool.)
+Connect a compatible agent, and ask it in plain language to create or change a design.
+[MCP](docs/MCP.md) shows how to connect it and which tools it offers.
+
+Tested on Windows 11 with one agent program: it read the design on the open page and changed the number of blades.
+Other agent programs are not tested.
+
+## Documentation
 
 - [Getting started](docs/GETTING_STARTED.md): install, start, and export your first STEP file.
 - [Machines](docs/MACHINES.md): the example machines and the source of their numbers.
@@ -61,6 +79,31 @@ The examples show how the tool works. They are not validated designs.
 - [MCP](docs/MCP.md): control the tool from another program.
 - [Changelog](CHANGELOG.md): what changed in each version.
 
+## What is in each folder
+
+| Path | Content |
+|---|---|
+| `start_windows.cmd`, `start_macos_linux.sh` | Start scripts. They install the packages and open the page |
+| `app.py` | The local web server. The start scripts run it |
+| `mcp_server.py` | The MCP server for agent programs |
+| `TurboBlade_Lab.html` | The page as one file, built from `web/` |
+| [`turboblade/`](turboblade/README.md) | Python code: geometry, 1-D design point, CAD solids and STEP export |
+| `web/` | Source of the page (JavaScript, HTML, CSS and images) |
+| `study/` | Parametric studies: plan, jobs, results and command line |
+| `docs/` | Documentation |
+| `examples/` | A study file to start from |
+| `schemas/` | JSON schemas of the study files and the MCP tools, built from the code |
+| `scripts/` | Build scripts for the page and the schemas |
+| `tests/` | Tests |
+| `workspace/` | Your saved designs and exports. Git ignores them |
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Read [Contributing](CONTRIBUTING.md) first.
+Report a security problem as described in [Security](SECURITY.md), not in a public issue.
+
 ## Licence
 
-MIT. Copyright (c) 2026 TurboBlade Lab contributors. The full text is in `LICENSE.txt`.
+This repository is licensed under the [MIT License](LICENSE.txt). Copyright (c) 2026 TurboBlade Lab contributors.
+The licence covers the original code and documentation in this repository.
+The packages in `requirements.txt` are installed separately and keep their own licences.

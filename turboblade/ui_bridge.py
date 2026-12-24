@@ -25,8 +25,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 from jsonschema import Draft202012Validator
 from pydantic import BaseModel, ConfigDict, Field
-import blade_core as core
-import commands
+from turboblade import blade_core as core
+from turboblade import commands
 from study.planning import clean_json
 
 TIMEOUT_S = 10.0     # how long a caller waits for the page to answer
@@ -39,7 +39,7 @@ LOCAL_SERVICES: dict[str, Callable[[dict], Any]] = {}
 
 
 def _export_preview(args: dict) -> Any:
-    import service   # late: service imports the CAD stack
+    from turboblade import service   # late: service imports the CAD stack
     return service.export_preview(**args)
 
 

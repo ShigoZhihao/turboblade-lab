@@ -11,8 +11,8 @@ import time
 import uuid
 import zipfile
 from pathlib import Path
-import blade_core as core
-import service
+from turboblade import blade_core as core
+from turboblade import service
 from . import store
 from .models import RecordResult, DatasetRequest
 from .planning import digest,sha_file

@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea for a machine type, a view, an export or a workflow
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: Describe the task, for example the machine you design and what you do with the shape afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Describe the behaviour you would like. A sketch or a reference to a book or paper is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?

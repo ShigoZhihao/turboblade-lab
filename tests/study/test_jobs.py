@@ -1,6 +1,6 @@
 import copy,json,os,sys,time,subprocess
 import pytest
-import blade_core as core
+from turboblade import blade_core as core
 from study import engine,store
 from study.worker import run
 

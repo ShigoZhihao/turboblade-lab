@@ -3,8 +3,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 import pytest
-import service
-import blade_core as core
+from turboblade import service
+from turboblade import blade_core as core
 from study import engine
 
 @pytest.fixture(autouse=True)

@@ -1,8 +1,8 @@
 import copy,json,math
 import pytest
 from pydantic import ValidationError
-import blade_core as core
-from version import APP_VERSION,GEOMETRY_SCHEMA_VERSION
+from turboblade import blade_core as core
+from turboblade.version import APP_VERSION,GEOMETRY_SCHEMA_VERSION
 from study import engine,store
 from study.models import StudySpec
 from study.planning import digest,identities,environment,variable_catalog,get_path

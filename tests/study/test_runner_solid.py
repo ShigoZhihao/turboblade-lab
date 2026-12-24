@@ -1,8 +1,8 @@
 import pytest
-import blade_core as core
-import runner_cone as rc
-import runner_solid as rs
-import wall_solids as ws
+from turboblade import blade_core as core
+from turboblade import runner_cone as rc
+from turboblade import runner_solid as rs
+from turboblade import wall_solids as ws
 from solid_fixture import with_solids
 
 # design_id of each preset at the 0.3.1 sources (same values as test_runner_cone.PRESET_IDS). Must never change.
@@ -66,7 +66,8 @@ def test_hub_solid_refusal_without_cad():
     assert rs.check(with_solids(d,shroud=False))['shroud'] is False   # open runner: no shroud body
 
 def test_hub_solid_refusal_same_text_everywhere(tmp_path,monkeypatch):
-    import manufacturing as mf, service, mcp_server
+    import mcp_server
+    from turboblade import manufacturing as mf, service
     d=core.preset('radial_pump')
     for choice in ('periodic_solid','periodic_both','full_solid','full_both'):
         with pytest.raises(core.DesignError) as exc:mf.make_export_bodies(d,choice)
@@ -139,7 +140,7 @@ def variant(name,v):
 @pytest.mark.cad
 @pytest.mark.parametrize('name,v',CASES,ids=[f'{n}-{v or "default"}' for n,v in CASES])
 def test_runner_solid(name,v):
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=core.normalize(variant(name,v))
     parts=mf._fluid_domain(d,'fluid',choice=True)
     assert parts[1]['fluid_volume_gate_rel_err']<mf.FLUID_GATE_REL and 'clean_fallback' not in parts[1]
@@ -161,7 +162,7 @@ def test_runner_solid(name,v):
 @pytest.mark.cad
 def test_small_bore_periodic_solid():
     # A bore below 4 mm: the periodic sheets must reach below bore/2, or a ring of hub stays uncut (one piece).
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=with_solids(core.preset('radial_pump'))
     rb=min(p[1] for seg in d['hub_solid']['segments'] for p in seg)
     d['hub_solid']['segments']=[[[p[0],1. if p[1]==rb else p[1]] for p in seg] for seg in d['hub_solid']['segments']]
@@ -173,7 +174,7 @@ def test_small_bore_periodic_solid():
 
 @pytest.mark.cad
 def test_periodic_box_without_hub_solid_uses_the_envelope():
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=core.normalize(core.preset('radial_pump'));env=core.make_envelope(d)
     assert mf.periodic_box(d,env)[2]==pytest.approx(2.)
 
@@ -181,14 +182,14 @@ def test_periodic_box_without_hub_solid_uses_the_envelope():
 @pytest.mark.parametrize('name',['radial_pump','manufacturing_turbine'])
 def test_fluid_volume_gate_refuses_a_missing_blade(name):
     # Measured: radial_pump 2.0e-7; manufacturing_turbine (TE bevel, fillets added after the gate) 3.8e-5.
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=core.normalize(core.preset(name));env=core.make_envelope(d);Z=d['blade_count']
     b=core.make_blade(d,[.12,.12],0);cut=[b.rotate((0,0,0),(0,0,1),i*360/Z) for i in range(Z)]
     assert mf.fluid_volume_gate(env,[b],Z,env.cut(*cut))<mf.FLUID_GATE_REL/10
     with pytest.raises(core.DesignError,match='Fluid volume gate failed'):mf.fluid_volume_gate(env,[b],Z,env.cut(*cut[:-1]))
 
 def test_clean_fallback_is_reported(caplog):
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     class S:
         def __init__(s,ok,c=None):s.ok,s.c=ok,c
         def isValid(s):return s.ok
@@ -204,7 +205,7 @@ def test_open_filleted_runner_periodic_solid():
     # attached at the shroud with fillets and no shroud body. The sector gate must measure the volumes tightly enough:
     # at integration eps 1e-8 the volume of this filleted runner is 44 mm^3 (2.5e-4) too large and its two split
     # pieces do not add up to it (-10 mm^3), which gave a false gate error of 1.24e-4. At eps 1e-10: 4.5e-5.
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     bodies,rep=mf.make_export_bodies(with_solids(core.preset('manufacturing_turbine'),shroud=False),'periodic_solid')
     assert 'shroud solid' not in rep['solid_definition'] and 'fillets' in rep['solid_definition']
     assert len(bodies)==1 and bodies[0]['shape'].isValid() and len(bodies[0]['shape'].Solids())==1

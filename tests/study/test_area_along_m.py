@@ -3,11 +3,11 @@ import copy, json, math, subprocess
 from pathlib import Path
 import numpy as np
 import pytest
-import blade_core as core
-import hydraulics as H
+from turboblade import blade_core as core
+from turboblade import hydraulics as H
 
 ROOT = Path(__file__).resolve().parents[2]
-PRESETS = json.loads((ROOT / 'presets.json').read_text(encoding='utf-8'))
+PRESETS = json.loads((ROOT / 'turboblade/presets.json').read_text(encoding='utf-8'))
 
 
 def with_point(d, gap=0.0):

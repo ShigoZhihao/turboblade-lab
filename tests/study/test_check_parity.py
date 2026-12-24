@@ -3,7 +3,7 @@ web/hydraulics.js validate, as the page runs them before it keeps an edit) refus
 refuses, with the same text for the wrap limit and the design point."""
 import copy,json,subprocess
 from pathlib import Path
-import blade_core as core
+from turboblade import blade_core as core
 
 ROOT=Path(__file__).resolve().parents[2]
 JS=("global.window=global;require('./web/presets.js');const B=require('./web/geometry.js'),H=require('./web/hydraulics.js'),fs=require('fs');"

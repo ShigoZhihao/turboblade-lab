@@ -13,8 +13,8 @@ import time
 import traceback
 import uuid
 from pathlib import Path
-import blade_core as core
-import service
+from turboblade import blade_core as core
+from turboblade import service
 from . import store
 from .planning import environment, sha_file
 

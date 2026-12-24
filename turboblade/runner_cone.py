@@ -8,7 +8,7 @@ A geometric start shape and screen, not a hydraulic recommendation.
 """
 from __future__ import annotations
 import numpy as np
-import blade_core as core
+from turboblade import blade_core as core
 
 KEY='runner_cone'
 FIELDS={'enabled','tangent_mm','controls','tip'}
@@ -32,7 +32,7 @@ def hub_end(d):
 def shroud_outlet_path(d):
     """Shroud outlet continuation from the wall end: the straight extension built as in make_envelope
     (81 samples), or the outlet shroud side of present passage regions (the cone owns only the hub outlet)."""
-    import passage_regions as pr
+    from turboblade import passage_regions as pr
     if pr.KEY in d:return pr.sample(d,'outlet','shroud')
     return np.vstack(pr.straight_end(d,'outlet','shroud'))
 

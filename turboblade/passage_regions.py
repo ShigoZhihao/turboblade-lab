@@ -14,7 +14,7 @@ A geometric construction and screen, not a hydraulic recommendation.
 from __future__ import annotations
 import math
 import numpy as np
-import blade_core as core
+from turboblade import blade_core as core
 
 KEY='passage_regions'
 ENDS=('inlet','outlet')

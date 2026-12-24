@@ -2,10 +2,10 @@
 import copy
 import numpy as np
 import pytest
-import blade_core as core
-import passage_regions as pr
-import runner_cone as rc
-import wall_solids as ws
+from turboblade import blade_core as core
+from turboblade import passage_regions as pr
+from turboblade import runner_cone as rc
+from turboblade import wall_solids as ws
 from solid_fixture import with_solids
 from test_runner_cone import PRESET_IDS
 

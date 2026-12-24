@@ -11,10 +11,10 @@ import time
 import pytest
 import uvicorn
 from fastapi.testclient import TestClient
-import blade_core as core
-import commands
+from turboblade import blade_core as core
+from turboblade import commands
 import mcp_server
-import ui_bridge
+from turboblade import ui_bridge
 from app import app
 
 

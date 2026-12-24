@@ -15,7 +15,7 @@ A geometric construction for CAD export, not a mesh topology or a hydraulic reco
 from __future__ import annotations
 import math
 import numpy as np
-import blade_core as core
+from turboblade import blade_core as core
 
 SPAN_EXTENSION=.12   # same span extension as the blade cutters of manufacturing._fluid_domain
 BLEND_FRACTION=.25   # L = BLEND_FRACTION x meridional chord of the span line
@@ -41,7 +41,7 @@ def box_for(bb,r_min=2.):
 
 def _side(d,end,wall,n=81):
     """[z, r] side samples from the wall end to the side end (straight extension or region Bezier)."""
-    import passage_regions as pr
+    from turboblade import passage_regions as pr
     if pr.KEY in d:return pr.sample(d,end,wall,n)
     a,b=pr.straight_end(d,end,wall);t=np.linspace(0,1,n)[:,None]
     return a*(1-t)+b*t
@@ -180,7 +180,7 @@ def split_sector(body,face_a,face_b,blade_count,expected_pieces=2):
     The sector is the piece with volume closest to V/Z. Gate: piece count, valid, one solid, |Z V_s - V|/V < 1e-4."""
     import cadquery as cq
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Splitter
-    from runner_solid import volume   # one volume rule (adaptive Gauss, eps 1e-10) for the gate and the runner
+    from turboblade.runner_solid import volume   # one volume rule (adaptive Gauss, eps 1e-10) for the gate and the runner
     from OCP.TopTools import TopTools_ListOfShape
     args=TopTools_ListOfShape();args.Append(body.wrapped)
     tools=TopTools_ListOfShape();tools.Append(face_a.wrapped);tools.Append(face_b.wrapped)
@@ -201,7 +201,7 @@ def split_runner_sector(runner,union,fluid_sector,face_a,face_b,blade_count):
     is cut out of the W sector. The edge where a sheet meets a wall shared by fluid and runner then has the fluid
     sector's geometry in both bodies, not two curves a few micrometres apart that a later fuse would merge into a bad curve.
     One solid, as for the full runner, and the volume gate of split_sector. Returns (sector, report)."""
-    from runner_solid import volume
+    from turboblade.runner_solid import volume
     w_sector,_=split_sector(union,face_a,face_b,blade_count)
     pieces=w_sector.cut(fluid_sector).Solids()
     if len(pieces)!=1:raise core.DesignError('Periodic runner sector gave %d solids, expected 1'%len(pieces))

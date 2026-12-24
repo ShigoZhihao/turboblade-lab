@@ -7,10 +7,10 @@ from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import FileResponse,JSONResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel,ConfigDict,Field
-import blade_core as core
-import service
+from turboblade import blade_core as core
+from turboblade import service
 from study.routes import router as study_router
-import ui_bridge
+from turboblade import ui_bridge
 from pydantic import ValidationError
 from fastapi.exceptions import RequestValidationError
 
@@ -83,7 +83,7 @@ def clearance(body:SaveBody):
     return service.clearance_check(saved['design_id'])
 
 def hydraulics_design(design:dict)->dict:
-    import hydraulics
+    from turboblade import hydraulics
     return hydraulics.calculate(design)
 @app.post('/api/hydraulics')
 def hydraulics_result(body:SaveBody):return hydraulics_design(body.design)

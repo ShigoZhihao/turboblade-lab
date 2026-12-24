@@ -1,6 +1,6 @@
 import pytest
-import blade_core as core
-import manufacturing as mf
+from turboblade import blade_core as core
+from turboblade import manufacturing as mf
 
 pytestmark = pytest.mark.cad
 

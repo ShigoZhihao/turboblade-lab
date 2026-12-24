@@ -14,7 +14,7 @@ from .models import StudySpec,ProjectInput,RecordResult
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 
 def demo():
-    import blade_core as core
+    from turboblade import blade_core as core
     d=core.preset('axial_turbine');d['design_point']['enabled']=False
     p=engine.create_project({'name':'EXAMPLE ONLY - study tutorial','design':d,
                             'description':'Software demonstration; not an engineered turbine or approved operating point.'})

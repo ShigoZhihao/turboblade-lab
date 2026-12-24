@@ -9,12 +9,12 @@ import os
 import time
 import cadquery as cq
 import pytest
-import blade_core as core
-import manufacturing as mf
-import periodic_sheet as ps
-import runner_cone as rc
-import runner_solid as rs
-import service
+from turboblade import blade_core as core
+from turboblade import manufacturing as mf
+from turboblade import periodic_sheet as ps
+from turboblade import runner_cone as rc
+from turboblade import runner_solid as rs
+from turboblade import service
 from solid_fixture import with_solids
 
 pytestmark = pytest.mark.cad

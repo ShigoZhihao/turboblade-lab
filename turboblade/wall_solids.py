@@ -17,7 +17,7 @@ A geometric construction and screen, not a mechanical design check.
 from __future__ import annotations
 import math
 import numpy as np
-import blade_core as core
+from turboblade import blade_core as core
 
 KEYS=('hub_solid','shroud_solid')
 FIELDS={'enabled','inlet_t','outlet_t','segments'}
@@ -42,7 +42,7 @@ def _err(key,msg): return core.DesignError(BODY[key]+': '+msg)
 
 def _side(d,end,wall,s,derivative=False):
     """Inlet or outlet side at side parameter s (array): regions Bezier, or the straight extension."""
-    import passage_regions as pr
+    from turboblade import passage_regions as pr
     if pr.KEY in d:return core.mer_curve(pr.control_points(d,end,wall),s,'bezier',derivative)
     a,b=pr.straight_end(d,end,wall)
     if derivative:return np.repeat((b-a)[None],len(s),0)
@@ -84,7 +84,7 @@ def path_samples(d,wall,t0,t1,n=PATH_SAMPLES,tangents=False):
     return P,T
 
 def _cone_on(d):
-    import runner_cone as rc
+    from turboblade import runner_cone as rc
     return rc.geometric(d)
 
 def anchors(d,key):
@@ -133,7 +133,7 @@ def profile(d,key):
 
 def passage_polygon(d):
     """Closed flow passage polygon: hub path, outlet (or cone, axis, outlet plane), shroud path back, inlet line."""
-    import runner_cone as rc
+    from turboblade import runner_cone as rc
     sout=path_point(d,'shroud',2.)
     if _cone_on(d):
         q=rc.sample(d,CONE_SAMPLES);extra=[q[1:]]
@@ -205,7 +205,7 @@ def _check_shape(v,key):
     return prof
 
 def _self_intersects(p):
-    import passage_regions as pr
+    from turboblade import passage_regions as pr
     return pr.self_intersects(p)
 
 def _overlap(a,b):

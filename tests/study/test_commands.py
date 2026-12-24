@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
-import commands
+from turboblade import commands
 import mcp_server
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -16,8 +16,8 @@ from pathlib import Path
 from typing import Any
 import numpy as np
 from scipy.stats import qmc
-import blade_core as core
-from version import APP_VERSION, PROJECT_SCHEMA_VERSION, STUDY_SCHEMA_VERSION
+from turboblade import blade_core as core
+from turboblade.version import APP_VERSION, PROJECT_SCHEMA_VERSION, STUDY_SCHEMA_VERSION
 from .models import ProjectInput, StudySpec
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -63,7 +63,7 @@ def environment()->dict:
         except importlib.metadata.PackageNotFoundError: versions[name]='not-installed'
     return {'app_version':APP_VERSION,'python':platform.python_version(),
             'platform':platform.system(),'machine':platform.machine(),'packages':versions,
-            'geometry_sources':{n:sha_file(ROOT/n) for n in ('blade_core.py','manufacturing.py','runner_cone.py','passage_regions.py')}}
+            'geometry_sources':{n:sha_file(ROOT/'turboblade'/n) for n in ('blade_core.py','manufacturing.py','runner_cone.py','passage_regions.py')}}
 
 
 def tokens(path:str)->list[str]:

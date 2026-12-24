@@ -54,7 +54,9 @@ Replace each `<path to the repository>` with the full path of your copy. Use the
 Python from `.venv`, because it has the needed packages. The exact file name and
 layout depend on your client. Read the manual of your client.
 
-Not tested: any real client program. The check below used a short test script.
+Tested on Windows 11 with one agent program: it read the design on the open page and changed the number of blades.
+Other agent programs are not tested.
+The check below uses a short test script.
 
 ## Check the server
 

@@ -4,7 +4,7 @@ import copy,json,math,subprocess
 from pathlib import Path
 import numpy as np
 import pytest
-import blade_core as core
+from turboblade import blade_core as core
 from study import planning
 
 ROOT=Path(__file__).resolve().parents[2]

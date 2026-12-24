@@ -2,7 +2,7 @@ import json,os,subprocess,sys
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
-import blade_core as core
+from turboblade import blade_core as core
 from app import app
 from study import engine,store
 import mcp_server as mcp
@@ -168,7 +168,7 @@ def test_actual_mcp_to_cad_job(workspace,project):
 # ---- Dual-era MCP (legacy initialize + stateless 2026-07-28) and registry tools ----
 import socket,threading
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import commands
+from turboblade import commands
 MODERN='2026-07-28'
 META={'io.modelcontextprotocol/protocolVersion':MODERN,'io.modelcontextprotocol/clientCapabilities':{},
       'io.modelcontextprotocol/clientInfo':{'name':'test','version':'0'}}

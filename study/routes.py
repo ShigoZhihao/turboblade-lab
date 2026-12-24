@@ -8,7 +8,7 @@ from pydantic import Field
 from .models import StrictModel,ProjectInput,StudySpec,StartJob,RecordResult,DatasetRequest
 from . import engine,store,datasets
 from .planning import variable_catalog,sha_file
-import blade_core as core
+from turboblade import blade_core as core
 
 router=APIRouter(prefix='/api/study',tags=['Study'])
 class PlanBody(StrictModel):

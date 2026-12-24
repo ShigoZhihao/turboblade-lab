@@ -19,7 +19,7 @@ def defaults():
 
 
 def validate_settings(d):
-    from blade_core import DesignError, _finite, law
+    from turboblade.blade_core import DesignError, _finite, law
     m=d['manufacturing']
     if set(m)!=set(defaults()['manufacturing']):raise DesignError('Unknown/missing manufacturing fields')
     if m['pressure_side'] not in ('side1','side2'):raise DesignError('Assign a geometric pressure side explicitly')
@@ -55,7 +55,7 @@ def validate_settings(d):
 
 
 def _stock_design(d):
-    import blade_core as core
+    from turboblade import blade_core as core
     # Explicit sampled normal-offset support stock; the fluid-facing surface
     # is always taken from the ORIGINAL envelope, never this approximation.
     w=copy.deepcopy(d);u=np.linspace(0,1,16)
@@ -87,13 +87,13 @@ def _stock_design(d):
 
 
 def _expanded_stock(d):
-    import blade_core as core
+    from turboblade import blade_core as core
     return core.make_envelope(_stock_design(d))
 
 
 def _wall_faces(d,envelope):
     import cadquery as cq
-    import blade_core as core
+    from turboblade import blade_core as core
     walls={}
     for key in ('hub','shroud'):
         pts=core.mer_curve(d[key],[.2,.5,.8],d['meridional_types'][key])
@@ -169,7 +169,7 @@ def fluid_volume_gate(envelope,blades,blade_count,fluid):
     """Relative error of V(fluid) against V(envelope) - Z x sum V(envelope ∩ blade). The blades of one passage are
     disjoint and the Z passages are rotated copies, so the sum over one passage times Z is the blade volume inside
     the envelope. Raises DesignError above FLUID_GATE_REL."""
-    import blade_core as core
+    from turboblade import blade_core as core
     ve=_tight_volume(envelope)
     vb=sum(_tight_volume(s) for b in blades for s in envelope.intersect(b).Solids())
     expected=ve-blade_count*vb
@@ -182,7 +182,7 @@ def fluid_volume_gate(envelope,blades,blade_count,fluid):
 
 def _cut_fuzzy(shape,tools,fuzzy):
     """shape minus all tools in one BRepAlgoAPI_Cut with a fuzzy value (mm)."""
-    import blade_core as core
+    from turboblade import blade_core as core
     import cadquery as cq
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
     from OCP.TopTools import TopTools_ListOfShape
@@ -200,7 +200,7 @@ def _fluid_domain(d,kind,choice=False):
     choice=True (the six export choices): fuzzy cut on every design and the fluid volume gate before the fillets.
     choice=False (legacy kinds): the plain cut for designs without splitters, no gate (unchanged code and volumes).
     Returns (fluid, report, envelope, span extension of the cutters)."""
-    import blade_core as core
+    from turboblade import blade_core as core
     import cadquery as cq
     from OCP.BRepFilletAPI import BRepFilletAPI_MakeFillet
     envelope=core.make_envelope(d);m=d['manufacturing'];rads=m['fillets']
@@ -245,7 +245,7 @@ def _fluid_domain(d,kind,choice=False):
 
 def _support_stock(d,envelope,cone):
     """Endwall support stock that contains the fluid envelope; with a cone, the cone body is fused to it."""
-    import blade_core as core
+    from turboblade import blade_core as core
     stock=_expanded_stock(d)
     # Containment is checked against the cone-free envelope: past the cone the fluid reaches the axis, outside the stock.
     if cone:
@@ -264,7 +264,7 @@ def _support_stock(d,envelope,cone):
 def _sector_wedge(d,extension,bb):
     """Planar periodic wedge of one pitch, centred on the angular mid-point of every blade (incl. span-extended
     cutter), large enough to hold the bounding box bb. Returns (wedge, start angle deg, blade wrap deg, pitch deg)."""
-    import blade_core as core
+    from turboblade import blade_core as core
     import cadquery as cq
     radius=1.2*max(abs(bb.xmin),abs(bb.xmax),abs(bb.ymin),abs(bb.ymax))*math.sqrt(2)
     pitch=360/d['blade_count'];height=bb.zlen+2
@@ -284,7 +284,7 @@ def _sector_wedge(d,extension,bb):
 
 def _sector(shape,wedge,d,expected_solids,role):
     """Intersect a rotationally periodic body with the wedge. Gate: valid, solid count, Z x sector volume = full volume."""
-    import blade_core as core
+    from turboblade import blade_core as core
     result=shape.intersect(wedge).clean()
     vol_sector=_tight_volume(result);vol_full=_tight_volume(shape)
     err=abs(vol_sector*d['blade_count']-vol_full)/vol_full
@@ -304,8 +304,8 @@ BLADE_TURNS=(2/3,1/3)
 
 def _turned_build(data,build,rotate):
     """build(design) -> result; rotate(result, deg) turns the result about +Z. Raises the first error if every turn fails."""
-    import blade_core as core
-    import periodic_sheet
+    from turboblade import blade_core as core
+    from turboblade import periodic_sheet
     try:return build(data)
     except core.DesignError as first:
         if str(first) in (core.CONE_SECTOR_REFUSAL,periodic_sheet.REFUSAL_TOUCH):raise
@@ -326,8 +326,8 @@ def make_assembly_and_fluid(data,kind):
 
 
 def _assembly_and_fluid(data,kind):
-    import blade_core as core
-    import runner_cone
+    from turboblade import blade_core as core
+    from turboblade import runner_cone
     d=core.normalize(data);core.validate(d)
     cone=runner_cone.geometric(d)
     if kind=='fluid_sector' and cone:raise core.DesignError(core.CONE_SECTOR_REFUSAL)
@@ -361,9 +361,9 @@ def periodic_box(d,envelope):
     Fluid-only choices use the same rectangle, so every periodic choice of one design gets the same pair of sheets.
     Without an enabled hub solid the rectangle comes from the envelope with r_min 2 mm; the solid choices refuse
     that design anyway."""
-    import periodic_sheet
-    import runner_solid
-    import wall_solids
+    from turboblade import periodic_sheet
+    from turboblade import runner_solid
+    from turboblade import wall_solids
     bb=envelope.BoundingBox();r_min=2.
     if wall_solids.geometric(d,'hub_solid'):
         # The sheets must reach below the smallest hub profile radius (the bore) to cut the hub ring.
@@ -376,7 +376,7 @@ def periodic_box(d,envelope):
 
 def periodic_sheets(d,envelope):
     """(A, B, box): the curved periodic sheets of one design (periodic_sheet.sheets) on the periodic_box rectangle."""
-    import periodic_sheet
+    from turboblade import periodic_sheet
     box=periodic_box(d,envelope);A,B=periodic_sheet.sheets(d,box)
     return A,B,box
 
@@ -397,10 +397,10 @@ def _export_bodies(data,choice):
     Periodic choices split each body with the same two curved sheets A and B (periodic_sheet), so the fluid and the
     solid sectors share their periodic faces and B is A rotated by one pitch.
     Returns (list of {'name','role','shape'} in file order, report)."""
-    import blade_core as core
-    import runner_cone
-    import runner_solid
-    import periodic_sheet
+    from turboblade import blade_core as core
+    from turboblade import runner_cone
+    from turboblade import runner_solid
+    from turboblade import periodic_sheet
     if choice not in EXPORT_CHOICES:raise core.DesignError('Unknown export choice '+str(choice))
     scope,roles=EXPORT_CHOICES[choice]
     d=core.normalize(data);core.validate(d)
@@ -439,7 +439,7 @@ def _export_bodies(data,choice):
 
 def cad_clearance(data):
     """Kernel minimum distance, not a flow-normal throat-area calculation."""
-    import blade_core as core
+    from turboblade import blade_core as core
     from OCP.BRepExtrema import BRepExtrema_DistShapeShape
     d=core.normalize(data);core.validate(d)
     # Use unfilleted standalone material: report this scope explicitly.

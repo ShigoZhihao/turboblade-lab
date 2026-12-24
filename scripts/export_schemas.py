@@ -3,7 +3,7 @@ from pathlib import Path
 import json,sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from study.models import ProjectInput,StudySpec,StartJob,RecordResult,DatasetRequest
-from version import APP_VERSION
+from turboblade.version import APP_VERSION
 import mcp_server
 out=ROOT/'schemas';out.mkdir(exist_ok=True)
 for name,model in [('project',ProjectInput),('study',StudySpec),('job',StartJob),('external-result',RecordResult),('dataset-request',DatasetRequest)]:

@@ -6,8 +6,8 @@ total pressure ratio 2.0."""
 import json,subprocess
 from pathlib import Path
 import pytest
-import blade_core as core
-import hydraulics as H
+from turboblade import blade_core as core
+from turboblade import hydraulics as H
 
 ROOT=Path(__file__).resolve().parents[2]
 NEW=['francis_turbine','propeller_turbine','axial_fan','inducer','centrifugal_compressor']

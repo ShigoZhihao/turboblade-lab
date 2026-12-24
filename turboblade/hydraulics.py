@@ -13,7 +13,7 @@ POINT_KEYS={'enabled','example_only','flow_m3s','speed_rpm','head_m','eta_h','rh
             'closure','swirl_le_ms','swirl_te_ms','swirl_law','open_area_fraction','incidence_target_deg','deviation_target_deg'}
 
 def validate_point(point):
-    from blade_core import DesignError
+    from turboblade.blade_core import DesignError
     if not isinstance(point,dict) or set(point)!=POINT_KEYS: raise DesignError('Incorrect design_point fields')
     p=copy.deepcopy(point)
     for k in ('enabled','example_only'):
@@ -37,7 +37,7 @@ GAS_CLOSURES=('pump_inlet_swirl','manual_swirl')
 
 def validate_gas(d):
     """Check the optional `gas` key of a normalized design; return a copy with float values."""
-    from blade_core import DesignError
+    from turboblade.blade_core import DesignError
     g=d['gas']
     if not isinstance(g,dict) or set(g)!=GAS_KEYS:raise DesignError('Incorrect gas fields: t01_k, cp_jkgk, gamma')
     out={}
@@ -81,7 +81,7 @@ def _section_weights(points,across,stream,vs):
 
 def _cut_section(d,cuts,vs):
     """Points, across vectors and raw stream tangents of the section whose hub and shroud ends sit at the cuts [lo,hi]."""
-    import blade_core as core
+    from turboblade import blade_core as core
     u=(1-vs)*cuts[0]+vs*cuts[1]
     h=core.mer_curve(d['hub'],u,d['meridional_types']['hub']);s=core.mer_curve(d['shroud'],u,d['meridional_types']['shroud'])
     dh=core.mer_curve(d['hub'],u,d['meridional_types']['hub'],True);ds=core.mer_curve(d['shroud'],u,d['meridional_types']['shroud'],True)
@@ -89,7 +89,7 @@ def _cut_section(d,cuts,vs):
     return u,p,s-h+stream*(cuts[1]-cuts[0]),stream
 
 def _station(d,edge,vs):
-    import blade_core as core
+    from turboblade import blade_core as core
     if _is_advanced(d):
         # Idealized active blade span. All Q is assigned here; no gap leakage model.
         g=core.sample(d,layer_values=vs);idx=0 if edge=='le' else -1
@@ -113,7 +113,7 @@ def area_along_m(data,n=41):
     A plain design moves the hub and shroud cuts linearly from the LE cuts to the TE cuts, so the end values equal the
     projected_area_m2 of the velocity triangles. A design with trim, ruled surface or end gaps uses the sampled blade
     stations. m_mm is the length along the mid-span meridional path; areas in m2, surface_area_m2 is the revolved section."""
-    import blade_core as core
+    from turboblade import blade_core as core
     d=core.normalize(data);core.validate(d);vs=np.linspace(0,1,201)
     if _is_advanced(d):
         g=core.sample(d,layer_values=vs);mer=g['meridional'];across=np.gradient(mer,vs,axis=0,edge_order=2)
@@ -132,7 +132,7 @@ def area_along_m(data,n=41):
     return {'fraction':[i/(count-1) for i in range(count)],'m_mm':m.tolist(),'percent_m':(100*m/max(m[-1],1e-12)).tolist(),'area_m2':area,'surface_area_m2':surface}
 
 def calculate(data):
-    import blade_core as core
+    from turboblade import blade_core as core
     d=core.normalize(data);p=d['design_point'];gas=d.get('gas')
     if not p['enabled']:return {'status':'DISABLED','message':'Enable and review explicit design-point assumptions.','cfd_run':False}
     try:
@@ -210,7 +210,7 @@ def calculate(data):
 
 def _gas_state(d,gas,stations,vs,E,average):
     """Totals, static states and Cm at both stations of a design with `gas`; also the LE throat estimate."""
-    import blade_core as core
+    from turboblade import blade_core as core
     p=d['design_point'];cp,gm,T01=gas['cp_jkgk'],gas['gamma'],gas['t01_k'];R=cp*(gm-1)/gm
     p01=p['rho_kgm3']*R*T01;md=p['rho_kgm3']*p['flow_m3s']
     T02=T01+E/cp;p02=p01*(1+p['eta_h']*E/(cp*T01))**(gm/(gm-1))
@@ -228,7 +228,7 @@ def _gas_state(d,gas,stations,vs,E,average):
         'total_pressure_ratio':p02/p01,'total_temperature_ratio':T02/T01,'le_throat_estimate_kgs':float(np.trapezoid(flux*gap*h,vs))}
 
 def fit_edge_angles(data):
-    import blade_core as core
+    from turboblade import blade_core as core
     d=core.normalize(data);result=calculate(d)
     if result['status']!='ASSUMED_1D':raise core.DesignError(result.get('message','Design point is disabled'))
     if d['mode']!='beta':raise core.DesignError('Apply endpoint angles only in beta mode; no silent mode conversion')

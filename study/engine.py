@@ -8,9 +8,9 @@ import sys
 import time
 import uuid
 from pathlib import Path
-import blade_core as core
-import service
-from version import APP_VERSION, PROJECT_SCHEMA_VERSION
+from turboblade import blade_core as core
+from turboblade import service
+from turboblade.version import APP_VERSION, PROJECT_SCHEMA_VERSION
 from .models import ProjectInput, StudySpec, StartJob
 from .planning import project_document, plan, variable_catalog, digest, environment, sha_file
 from . import store

@@ -2,7 +2,7 @@
 // Every term has both texts, ids are unique, every figure label maps to a term of that figure,
 // every term of a figure appears in it, and the convention sentences are present.
 const L=require('../web/learn.js');
-const presets=require('../presets.json');
+const presets=require('../turboblade/presets.json');
 let fails=0,checks=0;
 const ok=(c,msg)=>{checks++;if(!c){fails++;console.log('FAIL',msg)}};
 

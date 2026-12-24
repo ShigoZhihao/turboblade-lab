@@ -13,7 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
-REGISTRY_PATH = Path(__file__).resolve().parent / 'web' / 'commands.json'
+REGISTRY_PATH = Path(__file__).resolve().parents[1] / 'web' / 'commands.json'
 ID_PATTERN = '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
 
 _ANNOTATIONS = {

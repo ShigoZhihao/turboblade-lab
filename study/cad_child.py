@@ -4,8 +4,8 @@ import json
 import sys
 import traceback
 from pathlib import Path
-import blade_core as core
-import service
+from turboblade import blade_core as core
+from turboblade import service
 
 
 def main(folder:Path):

@@ -5,8 +5,8 @@ Open step 1, **Design point**. Choose one in the list **Start from example**.
 Back to the [README](../README.md).
 
 The examples show how the tool works. They are not validated designs.
-Each example is one entry in `presets.json`.
-Every value on this page comes from `presets.json` or from a calculation that was run with the tool code.
+Each example is one entry in `turboblade/presets.json`.
+Every value on this page comes from `turboblade/presets.json` or from a calculation that was run with the tool code.
 Not tested: how each example looks in the browser page, and any use on macOS or Linux.
 
 ## The 12 examples

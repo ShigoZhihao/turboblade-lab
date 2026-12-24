@@ -14,8 +14,8 @@ surfaces as the envelope faces. Meridional plane (z, r) in mm, axis +Z. Not a me
 from __future__ import annotations
 import time
 import numpy as np
-import blade_core as core
-import wall_solids as ws
+from turboblade import blade_core as core
+from turboblade import wall_solids as ws
 
 MIN_BORE_MM=ws.MIN_R_MM
 SAMPLES=81        # as the 81 wall samples of make_envelope
@@ -65,7 +65,7 @@ def _reverse(edges):
 def wall_path_edges(d,wall,t0,t1):
     """Edges of the wall path W(t) from t0 (-1..0) to t1 (1..2), the same edges as blade_core.make_envelope.
     The hub outlet side does not exist when the runner cone owns it."""
-    import passage_regions as pr
+    from turboblade import passage_regions as pr
     ends=pr.envelope_inputs(d);edges=[]
     if t0<-TOL:edges+=_reverse(_side_piece(ends['inlet'][wall],-t0))
     edges+=_wall_piece(d,wall)
@@ -141,7 +141,7 @@ def union(d,envelope):
 def make_runner(data,fluid_parts=None):
     """Full 360 runner solid and its report. fluid_parts: optional (fluid, report, envelope, extension) from
     manufacturing._fluid_domain(d, 'fluid', choice=True), to reuse a fluid that is already built."""
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=core.normalize(data);s=check(d);t0=time.time()
     if fluid_parts is None:fluid_parts=mf._fluid_domain(d,'fluid',choice=True)
     fluid,frep,envelope=fluid_parts[0],fluid_parts[1],fluid_parts[2];t1=time.time()

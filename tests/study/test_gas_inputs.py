@@ -4,8 +4,8 @@ and eta_h (release plan section D). The Python model reads the stored fields, so
 import copy,json,math,re,subprocess
 from pathlib import Path
 import pytest
-import blade_core as core
-import hydraulics as H
+from turboblade import blade_core as core
+from turboblade import hydraulics as H
 
 ROOT=Path(__file__).resolve().parents[2]
 DESIGNS=json.loads((ROOT/'tests/fixtures/gas_designs.json').read_text())

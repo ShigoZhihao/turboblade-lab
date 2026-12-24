@@ -81,7 +81,7 @@ Step 1 is open when the page starts.
 
 The page loads the example. The example has 7 blade sets and a design speed of 42000 rpm.
 Each blade set has one main blade and one splitter. (A splitter is a shorter blade between two main blades.) So the example has 14 blades.
-(Source: `presets.json`, entry `centrifugal_compressor`.)
+(Source: `turboblade/presets.json`, entry `centrifugal_compressor`.)
 
 ## 6. Look at the velocity triangles
 
@@ -122,7 +122,7 @@ The six choices are:
 
 (A periodic passage is one slice of the machine between two blades. The full machine is this slice repeated around the axis.)
 (A fillet is a rounded inside corner where the blade meets the hub or shroud.)
-(The source of the text is `web/app.js` and `blade_core.py`.)
+(The source of the text is `web/app.js` and `turboblade/blade_core.py`.)
 
 Four choices need a hub solid: the two **Solid** choices and the two **Fluid and solid** choices. (The hub solid is the body of the hub under the blades.)
 No example has a hub solid. For an example, the page opens the dialog "Hub solid needed" and writes no file.

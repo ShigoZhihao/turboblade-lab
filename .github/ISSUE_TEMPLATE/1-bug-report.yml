@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as the documentation says
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the existing issues first. Do not report a security problem here: see SECURITY.md.
+        Remove private data (names, file paths, customer designs) from text and pictures before you send them.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The status bar at the bottom right of the page shows it, for example "CAD engine 0.1.0".
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system, Python version and web browser
+      placeholder: "Windows 11, Python 3.12, name of the browser"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The example or design you started from, then each step until the problem shows.
+      placeholder: |
+        1. Open step 1 and choose the example "Radial Pump"
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Copy the full message of the page or of the terminal.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design file
+      description: If you can share it, add the saved design (JSON). It makes the problem much easier to repeat.

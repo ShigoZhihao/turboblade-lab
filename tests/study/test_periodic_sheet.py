@@ -7,8 +7,8 @@ import math
 import os
 import numpy as np
 import pytest
-import blade_core as core
-import periodic_sheet as ps
+from turboblade import blade_core as core
+from turboblade import periodic_sheet as ps
 
 PRESETS=sorted(core.PRESETS)
 ALL=os.environ.get('TURBOBLADE_PERIODIC_ALL')=='1'
@@ -70,7 +70,7 @@ def test_cone_refused():
 
 
 def _full_check(name):
-    import manufacturing as mf
+    from turboblade import manufacturing as mf
     d=core.normalize(core.preset(name));Z=d['blade_count']
     if name in ('inducer','centrifugal_compressor'):
         # _fluid_domain has no retry (manufacturing._turned_build); these blades start at the revolve seam,
@@ -113,7 +113,7 @@ def test_touching_sheet_is_refused(monkeypatch):
 def test_periodic_box_covers_the_runner_with_region_walls(name):
     # Hub and shroud start shapes (solid_fixture.with_solids) run along the inlet and outlet regions; the sheet
     # rectangle (manufacturing.periodic_box) must still hold W with the margin, and reach below half the bore.
-    import manufacturing as mf, runner_solid as rs, wall_solids as ws
+    from turboblade import manufacturing as mf, runner_solid as rs, wall_solids as ws
     from solid_fixture import with_solids
     d=core.normalize(with_solids(core.preset(name)));env=core.make_envelope(d)
     z0,z1,r0,r1=mf.periodic_box(d,env);bb=env.BoundingBox()
