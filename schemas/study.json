@@ -1,0 +1,315 @@
+{
+  "$defs": {
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 220,
+          "minLength": 2,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "default": "replace",
+          "enum": [
+            "replace",
+            "add",
+            "scale"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "factor": {
+          "default": 1.0,
+          "title": "Factor",
+          "type": "number"
+        },
+        "offset": {
+          "default": 0.0,
+          "title": "Offset",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "CadOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "blade",
+          "enum": [
+            "blade",
+            "set",
+            "row",
+            "envelope",
+            "assembly",
+            "fluid",
+            "fluid_sector",
+            "periodic_fluid",
+            "periodic_solid",
+            "periodic_both",
+            "full_fluid",
+            "full_solid",
+            "full_both"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "default": 180,
+          "maximum": 3600,
+          "minimum": 5,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "CadOptions",
+      "type": "object"
+    },
+    "LinearConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "coefficients": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "maxProperties": 48,
+          "minProperties": 1,
+          "title": "Coefficients",
+          "type": "object"
+        },
+        "relation": {
+          "default": "le",
+          "enum": [
+            "le",
+            "ge",
+            "eq"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "rhs": {
+          "title": "Rhs",
+          "type": "number"
+        },
+        "tolerance": {
+          "default": 1e-10,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "coefficients",
+        "rhs"
+      ],
+      "title": "LinearConstraint",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "domain": {
+          "default": "geometry",
+          "enum": [
+            "geometry",
+            "operating"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "unit": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Unit",
+          "type": "string"
+        },
+        "kind": {
+          "default": "float",
+          "enum": [
+            "float",
+            "int",
+            "choice"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "maxItems": 128,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values"
+        },
+        "levels": {
+          "default": 3,
+          "maximum": 64,
+          "minimum": 2,
+          "title": "Levels",
+          "type": "integer"
+        },
+        "bindings": {
+          "items": {
+            "$ref": "#/$defs/Binding"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Bindings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "bindings"
+      ],
+      "title": "Variable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "default": "New study",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "method": {
+      "default": "lhs",
+      "enum": [
+        "lhs",
+        "random",
+        "sobol",
+        "grid",
+        "manual"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "samples": {
+      "default": 16,
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Samples",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 2026,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/Variable"
+      },
+      "maxItems": 48,
+      "title": "Variables",
+      "type": "array"
+    },
+    "constraints": {
+      "items": {
+        "$ref": "#/$defs/LinearConstraint"
+      },
+      "maxItems": 64,
+      "title": "Constraints",
+      "type": "array"
+    },
+    "manual_points": {
+      "anyOf": [
+        {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manual Points"
+    },
+    "operating": {
+      "additionalProperties": true,
+      "title": "Operating",
+      "type": "object"
+    },
+    "simulation": {
+      "additionalProperties": true,
+      "title": "Simulation",
+      "type": "object"
+    },
+    "cad": {
+      "$ref": "#/$defs/CadOptions"
+    }
+  },
+  "title": "StudySpec",
+  "type": "object"
+}

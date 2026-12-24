@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "seed": {
+      "default": 2026,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "train_fraction": {
+      "default": 0.7,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Train Fraction",
+      "type": "number"
+    },
+    "validation_fraction": {
+      "default": 0.15,
+      "exclusiveMaximum": 1,
+      "minimum": 0,
+      "title": "Validation Fraction",
+      "type": "number"
+    }
+  },
+  "title": "DatasetRequest",
+  "type": "object"
+}

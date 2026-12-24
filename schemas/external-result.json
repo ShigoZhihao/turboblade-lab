@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_index": {
+      "minimum": 0,
+      "title": "Case Index",
+      "type": "integer"
+    },
+    "source": {
+      "enum": [
+        "external_cfd",
+        "fixture"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "solver": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Solver",
+      "type": "string"
+    },
+    "solver_version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Solver Version",
+      "type": "string"
+    },
+    "template_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Template Digest",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Metrics",
+      "type": "object"
+    },
+    "units": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Units",
+      "type": "object"
+    },
+    "checks": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "minProperties": 1,
+      "title": "Checks",
+      "type": "object"
+    },
+    "files": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Files",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_index",
+    "source",
+    "status",
+    "solver",
+    "solver_version",
+    "template_digest",
+    "checks"
+  ],
+  "title": "RecordResult",
+  "type": "object"
+}

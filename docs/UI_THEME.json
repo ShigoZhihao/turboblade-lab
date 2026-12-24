@@ -1,0 +1,76 @@
+{
+  "name": "Hot gas path",
+  "source": "TurboBlade Lab's own palette, made for this project. It is not taken from a third-party palette.",
+  "note": "build_html.py writes these values into the page as CSS variables and as window.TB_PALETTE. web/theme.js reads them. Do not copy colour values into other files. tests/theme_contrast.py checks the contrast of every text and background pair.",
+  "schemes": {
+    "light": {
+      "bg": "#F7F3EF",
+      "panel": "#FFFFFF",
+      "line": "#E0D6CC",
+      "ink": "#24130F",
+      "muted": "#74605A",
+      "accent": "#B5330F",
+      "signal": "#18699A",
+      "ok": "#1E7F52",
+      "warn": "#8A5A00",
+      "warn-bg": "#FBEBC8",
+      "warn-line": "#C98A12",
+      "error": "#A8201A",
+      "primary-ink": "#FFFFFF",
+      "on-strong": "#FFFFFF",
+      "chrome": "#F3ECE6",
+      "hover": "#EFE5DC",
+      "soft": "#F6E1DA",
+      "subtext": "#4A3630",
+      "plot": "#FFFFFF",
+      "grid": "#EEE6DE",
+      "border": "#C9BBAE",
+      "faint": "#D6C8BC",
+      "guide": "#A8968C",
+      "handle": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#150D0B",
+      "panel": "#211512",
+      "line": "#3B2620",
+      "ink": "#F5EAE4",
+      "muted": "#B59E96",
+      "accent": "#F27A3A",
+      "signal": "#5CC0EA",
+      "ok": "#5CC796",
+      "warn": "#E8B54A",
+      "warn-bg": "#3A2812",
+      "warn-line": "#C98A12",
+      "error": "#FF8A80",
+      "primary-ink": "#150D0B",
+      "on-strong": "#150D0B",
+      "chrome": "#2A1B17",
+      "hover": "#33221C",
+      "soft": "#3D2016",
+      "subtext": "#DCCAC2",
+      "plot": "#211512",
+      "grid": "#2E1E19",
+      "border": "#4A332B",
+      "faint": "#4A332B",
+      "guide": "#7D665D",
+      "handle": "#211512"
+    }
+  },
+  "series": {
+    "light": ["#B5330F", "#18699A", "#74605A", "#C0661F", "#3D8DBF"],
+    "dark": ["#F27A3A", "#5CC0EA", "#B59E96", "#F8B48C", "#2E8FBF"]
+  },
+  "scalar": ["#18699A", "#6FAFD2", "#EFE5DC", "#E79A6A", "#B5330F"],
+  "splash": {
+    "ground": "#140806",
+    "corner": "#9A1F10",
+    "ink": "#F5EAE4",
+    "muted": "#B59E96",
+    "accent": "#F27A3A"
+  },
+  "fonts": {
+    "body": "Arial",
+    "code": "Consolas",
+    "font_files_included": false
+  }
+}

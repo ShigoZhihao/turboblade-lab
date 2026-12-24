@@ -1,0 +1,13 @@
+{
+  "name": "EXAMPLE ONLY - 2 shapes x 2 operating values",
+  "method": "grid",
+  "samples": 4,
+  "seed": 2026,
+  "variables": [
+    {"name":"te_beta","domain":"geometry","kind":"float","low":-39,"high":-37,"levels":2,"unit":"deg","bindings":[{"path":"/beta/2/4"}]},
+    {"name":"rpm","domain":"operating","kind":"int","low":1400,"high":1600,"levels":2,"unit":"rpm","bindings":[{"path":"/speed_rpm"}]}
+  ],
+  "operating":{"example_only":true,"speed_rpm":1500},
+  "simulation":{"status":"NOT_CONFIGURED","purpose":"software demonstration, not a CFD boundary-condition prescription"},
+  "cad":{"kind":"blade","timeout_seconds":180}
+}

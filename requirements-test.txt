@@ -1,0 +1,6 @@
+# Optional developer-test dependencies, tested in this environment.
+# Runtime packages in requirements.txt are also required.
+# Node.js is required for JS/Python parity.
+httpx==0.28.1
+pytest==9.0.2
+Pillow

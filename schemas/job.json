@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "study_id": {
+      "title": "Study Id",
+      "type": "string"
+    },
+    "request_key": {
+      "pattern": "^[A-Za-z0-9_-]{1,80}$",
+      "title": "Request Key",
+      "type": "string"
+    },
+    "max_cases": {
+      "default": 32,
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Max Cases",
+      "type": "integer"
+    },
+    "retry_failed": {
+      "default": false,
+      "title": "Retry Failed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "study_id",
+    "request_key"
+  ],
+  "title": "StartJob",
+  "type": "object"
+}

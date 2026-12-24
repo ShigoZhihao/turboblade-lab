@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "design": {
+      "additionalProperties": true,
+      "title": "Design",
+      "type": "object"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 3000,
+      "title": "Description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "design"
+  ],
+  "title": "ProjectInput",
+  "type": "object"
+}

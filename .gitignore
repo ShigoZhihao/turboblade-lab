@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+workspace/*
+!workspace/README.txt
+integrations/*.local.*
+
+.pytest_cache/
+reports/local-*/
+*.local.toml

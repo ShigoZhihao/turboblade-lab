@@ -1,0 +1,3752 @@
+{
+  "radial_pump": {
+    "schema_version": "0.3.0",
+    "name": "Radial Pump | example geometry",
+    "units": "mm",
+    "blade_count": 7,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        22.0
+      ],
+      [
+        25.0,
+        22.0
+      ],
+      [
+        55.0,
+        50.0
+      ],
+      [
+        55.0,
+        80.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        40.0
+      ],
+      [
+        10.0,
+        40.0
+      ],
+      [
+        38.0,
+        50.0
+      ],
+      [
+        38.0,
+        80.0
+      ]
+    ],
+    "beta": [
+      [
+        -28.0,
+        -38.0,
+        -48.0,
+        -56.0,
+        -62.0
+      ],
+      [
+        -24.0,
+        -35.0,
+        -46.0,
+        -56.0,
+        -64.0
+      ],
+      [
+        -20.0,
+        -32.0,
+        -44.0,
+        -56.0,
+        -66.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -18.0,
+        -40.0,
+        -62.0,
+        -82.0
+      ],
+      [
+        0.0,
+        -17.0,
+        -38.0,
+        -59.0,
+        -78.0
+      ],
+      [
+        0.0,
+        -16.0,
+        -36.0,
+        -56.0,
+        -75.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.784,
+        3.0240000000000005,
+        3.3600000000000003,
+        2.128,
+        0.56
+      ],
+      [
+        0.7,
+        2.7,
+        3.0,
+        1.9,
+        0.5
+      ],
+      [
+        0.574,
+        2.214,
+        2.46,
+        1.5579999999999998,
+        0.41
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "radial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.02,
+      "speed_rpm": 1500.0,
+      "head_m": 5.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -1.0209066167785579,
+        -34.63942670319637,
+        -70.14413657711695,
+        -103.56203050244615,
+        -134.16644048692396
+      ],
+      [
+        -0.6468878332122198,
+        -17.643513026911673,
+        -40.315200001687266,
+        -66.46158957290602,
+        -96.19544329221259
+      ],
+      [
+        -0.4110972180063656,
+        -8.821914853448916,
+        -23.125082497186124,
+        -43.3020016489588,
+        -72.24894890446619
+      ]
+    ],
+    "side2": [
+      [
+        1.0209066167785579,
+        -28.184947085126577,
+        -65.30102162959604,
+        -101.47001259267519,
+        -133.76537003033238
+      ],
+      [
+        0.6468878332122198,
+        -13.151357536956763,
+        -36.43074037368168,
+        -64.6377239213901,
+        -95.83734467025582
+      ],
+      [
+        0.4110972180063656,
+        -5.803854342710732,
+        -20.233849315602892,
+        -41.84085669581085,
+        -71.95530803446165
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "mixed_flow": {
+    "schema_version": "0.3.0",
+    "name": "Mixed Flow | example geometry",
+    "units": "mm",
+    "blade_count": 6,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        22.0
+      ],
+      [
+        20.0,
+        24.0
+      ],
+      [
+        43.0,
+        39.0
+      ],
+      [
+        65.0,
+        49.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        42.0
+      ],
+      [
+        20.0,
+        46.0
+      ],
+      [
+        40.0,
+        59.0
+      ],
+      [
+        60.0,
+        68.0
+      ]
+    ],
+    "beta": [
+      [
+        -22.0,
+        -30.0,
+        -39.0,
+        -48.0,
+        -56.0
+      ],
+      [
+        -18.0,
+        -27.0,
+        -37.0,
+        -47.0,
+        -58.0
+      ],
+      [
+        -14.0,
+        -23.0,
+        -34.0,
+        -46.0,
+        -60.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -12.0,
+        -28.0,
+        -48.0,
+        -70.0
+      ],
+      [
+        0.0,
+        -10.0,
+        -25.0,
+        -44.0,
+        -65.0
+      ],
+      [
+        0.0,
+        -9.0,
+        -23.0,
+        -40.0,
+        -60.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.7474999999999999,
+        3.2199999999999998,
+        3.565,
+        1.9549999999999998,
+        0.5175
+      ],
+      [
+        0.65,
+        2.8,
+        3.1,
+        1.7,
+        0.45
+      ],
+      [
+        0.5525,
+        2.38,
+        2.635,
+        1.4449999999999998,
+        0.3825
+      ]
+    ],
+    "stacking": [
+      0.0,
+      2.0,
+      5.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "mixed",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.02,
+      "speed_rpm": 1500.0,
+      "head_m": 5.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.9733771633188416,
+        -22.539920457819214,
+        -46.14119004837916,
+        -72.10251775513163,
+        -101.37030506190389
+      ],
+      [
+        -0.5819102606797424,
+        -13.311911204674612,
+        -28.67736728838147,
+        -47.115102878471625,
+        -70.43428154221144
+      ],
+      [
+        -0.37685616882116646,
+        -8.234892960952948,
+        -18.423484552009995,
+        -31.872268412096183,
+        -51.10084230624247
+      ]
+    ],
+    "side2": [
+      [
+        0.9733771633188416,
+        -15.34898608385088,
+        -39.85628377255951,
+        -69.36003576099358,
+        -100.76519147214837
+      ],
+      [
+        0.5819102606797424,
+        -8.864259617607534,
+        -24.52865099079186,
+        -45.19672133945844,
+        -69.9935447767262
+      ],
+      [
+        0.37685616882116646,
+        -5.3013490498831315,
+        -15.581613888161113,
+        -30.508378144562116,
+        -50.778553546481376
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "axial_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Axial Turbine | example geometry",
+    "units": "mm",
+    "blade_count": 12,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        30.0
+      ],
+      [
+        14.0,
+        30.0
+      ],
+      [
+        30.0,
+        30.0
+      ],
+      [
+        45.0,
+        30.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        65.0
+      ],
+      [
+        14.0,
+        65.0
+      ],
+      [
+        30.0,
+        65.0
+      ],
+      [
+        45.0,
+        65.0
+      ]
+    ],
+    "beta": [
+      [
+        48.0,
+        30.0,
+        0.0,
+        -27.0,
+        -50.0
+      ],
+      [
+        42.0,
+        26.0,
+        0.0,
+        -23.0,
+        -44.0
+      ],
+      [
+        36.0,
+        22.0,
+        0.0,
+        -19.0,
+        -38.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        12.0,
+        17.0,
+        12.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.0,
+        13.0,
+        9.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.0,
+        10.0,
+        7.0,
+        0.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.77,
+        3.08,
+        3.5200000000000005,
+        2.09,
+        0.55
+      ],
+      [
+        0.7,
+        2.8,
+        3.2,
+        1.9,
+        0.5
+      ],
+      [
+        0.5599999999999999,
+        2.2399999999999998,
+        2.5600000000000005,
+        1.52,
+        0.4
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "turbine",
+    "configuration": "axial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.055,
+      "speed_rpm": 1500.0,
+      "head_m": 5.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.7352958370845565,
+        14.528571042603,
+        20.217273401489553,
+        16.08446121813677,
+        -0.32048693506442266
+      ],
+      [
+        -0.4221794279911329,
+        7.429722424711608,
+        10.477149838927671,
+        8.348872255767613,
+        -0.09515275244363583
+      ],
+      [
+        -0.24681258867173922,
+        4.454795473465387,
+        6.315776369667294,
+        5.041852505756239,
+        0.025693010113557402
+      ]
+    ],
+    "side2": [
+      [
+        0.7352958370845565,
+        20.410937739279454,
+        26.939978197691214,
+        20.076067190881506,
+        0.7299356893420865
+      ],
+      [
+        0.4221794279911329,
+        10.807157848640673,
+        14.337076037703744,
+        10.640703436290906,
+        0.5079607161151254
+      ],
+      [
+        0.24681258867173922,
+        6.429296182839302,
+        8.572348608951767,
+        6.381692272831396,
+        0.3782824225017563
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "radial_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Radial-inflow turbine | example geometry",
+    "units": "mm",
+    "blade_count": 7,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        55.0,
+        80.0
+      ],
+      [
+        55.0,
+        50.0
+      ],
+      [
+        25.0,
+        22.0
+      ],
+      [
+        0.0,
+        22.0
+      ]
+    ],
+    "shroud": [
+      [
+        38.0,
+        80.0
+      ],
+      [
+        38.0,
+        50.0
+      ],
+      [
+        10.0,
+        40.0
+      ],
+      [
+        0.0,
+        40.0
+      ]
+    ],
+    "beta": [
+      [
+        45.0,
+        28.0,
+        5.0,
+        -27.0,
+        -55.0
+      ],
+      [
+        40.0,
+        24.0,
+        0.0,
+        -33.0,
+        -60.0
+      ],
+      [
+        35.0,
+        20.0,
+        -4.0,
+        -38.0,
+        -66.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        10.0,
+        14.0,
+        5.0,
+        -10.0
+      ],
+      [
+        0.0,
+        10.0,
+        12.0,
+        3.0,
+        -15.0
+      ],
+      [
+        0.0,
+        7.0,
+        9.0,
+        0.0,
+        -20.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.784,
+        3.0240000000000005,
+        3.3600000000000003,
+        2.128,
+        0.56
+      ],
+      [
+        0.7,
+        2.7,
+        3.0,
+        1.9,
+        0.5
+      ],
+      [
+        0.574,
+        2.214,
+        2.46,
+        1.5579999999999998,
+        0.41
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "turbine",
+    "configuration": "radial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.025,
+      "speed_rpm": 1500.0,
+      "head_m": 15.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.2807493196141034,
+        12.613831033275643,
+        19.77091748542376,
+        11.672136038788452,
+        -31.117515355700796
+      ],
+      [
+        -0.2506690353697351,
+        9.860861578484478,
+        14.036109274577917,
+        6.073333661767763,
+        -22.53938234180379
+      ],
+      [
+        -0.2055486090031828,
+        7.632639219733388,
+        9.891390728747227,
+        3.133385642322154,
+        -15.440955880064779
+      ]
+    ],
+    "side2": [
+      [
+        0.2807493196141034,
+        15.586698589265966,
+        24.614032432944683,
+        16.21417725150423,
+        -29.659077331731424
+      ],
+      [
+        0.2506690353697351,
+        12.452670662217628,
+        17.9205689025835,
+        9.23448011766196,
+        -21.615256865786332
+      ],
+      [
+        0.2055486090031828,
+        9.709003100522573,
+        12.782623910330459,
+        5.257206001730505,
+        -14.853674140055686
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "mixed_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Mixed-inflow turbine | example geometry",
+    "units": "mm",
+    "blade_count": 6,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        65.0,
+        49.0
+      ],
+      [
+        43.0,
+        39.0
+      ],
+      [
+        20.0,
+        24.0
+      ],
+      [
+        0.0,
+        22.0
+      ]
+    ],
+    "shroud": [
+      [
+        60.0,
+        68.0
+      ],
+      [
+        40.0,
+        59.0
+      ],
+      [
+        20.0,
+        46.0
+      ],
+      [
+        0.0,
+        42.0
+      ]
+    ],
+    "beta": [
+      [
+        45.0,
+        28.0,
+        5.0,
+        -27.0,
+        -55.0
+      ],
+      [
+        40.0,
+        24.0,
+        0.0,
+        -33.0,
+        -60.0
+      ],
+      [
+        35.0,
+        20.0,
+        -4.0,
+        -38.0,
+        -66.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        10.0,
+        14.0,
+        5.0,
+        -10.0
+      ],
+      [
+        0.0,
+        10.0,
+        12.0,
+        3.0,
+        -15.0
+      ],
+      [
+        0.0,
+        7.0,
+        9.0,
+        0.0,
+        -20.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.7474999999999999,
+        3.2199999999999998,
+        3.565,
+        1.9549999999999998,
+        0.5175
+      ],
+      [
+        0.65,
+        2.8,
+        3.1,
+        1.7,
+        0.45
+      ],
+      [
+        0.5525,
+        2.38,
+        2.635,
+        1.4449999999999998,
+        0.3825
+      ]
+    ],
+    "stacking": [
+      0.0,
+      2.0,
+      5.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "turbine",
+    "configuration": "mixed",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.035,
+      "speed_rpm": 1500.0,
+      "head_m": 10.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.4370264814900922,
+        15.548732522671777,
+        23.567190634413514,
+        17.394604912995604,
+        -16.72552906039978
+      ],
+      [
+        -0.3183098861837907,
+        10.236025841047546,
+        14.59970167129074,
+        7.638680418856284,
+        -21.471659080925154
+      ],
+      [
+        -0.23276410427189695,
+        6.83152282377318,
+        9.122154910993272,
+        2.0843596150000208,
+        -25.529118921546722
+      ]
+    ],
+    "side2": [
+      [
+        0.4370264814900922,
+        20.06576168948739,
+        29.852096910233158,
+        21.76052935433352,
+        -15.377776065035228
+      ],
+      [
+        0.3183098861837907,
+        13.395713081775153,
+        18.74841796888035,
+        10.339040311004153,
+        -20.665937181522434
+      ],
+      [
+        0.23276410427189695,
+        9.077930323241056,
+        11.964025574842156,
+        3.865439846720979,
+        -25.00731807240972
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "axial_pump": {
+    "schema_version": "0.3.0",
+    "name": "Axial pump | example geometry",
+    "units": "mm",
+    "blade_count": 6,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        30.0
+      ],
+      [
+        14.0,
+        30.0
+      ],
+      [
+        30.0,
+        30.0
+      ],
+      [
+        45.0,
+        30.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        65.0
+      ],
+      [
+        14.0,
+        65.0
+      ],
+      [
+        30.0,
+        65.0
+      ],
+      [
+        45.0,
+        65.0
+      ]
+    ],
+    "beta": [
+      [
+        -55.0,
+        -50.0,
+        -45.0,
+        -37.0,
+        -30.0
+      ],
+      [
+        -60.0,
+        -55.0,
+        -50.0,
+        -44.0,
+        -37.0
+      ],
+      [
+        -66.0,
+        -60.0,
+        -55.0,
+        -50.0,
+        -44.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        12.0,
+        17.0,
+        12.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.0,
+        13.0,
+        9.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.0,
+        10.0,
+        7.0,
+        0.0
+      ]
+    ],
+    "thickness": [
+      [
+        0.77,
+        3.08,
+        3.5200000000000005,
+        2.09,
+        0.55
+      ],
+      [
+        0.7,
+        2.8,
+        3.2,
+        1.9,
+        0.5
+      ],
+      [
+        0.5599999999999999,
+        2.2399999999999998,
+        2.5600000000000005,
+        1.52,
+        0.4
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "axial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.04,
+      "speed_rpm": 1500.0,
+      "head_m": 3.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.7352958370845565,
+        -29.915496456808143,
+        -53.98229490403663,
+        -71.8132407478388,
+        -84.72999595670456
+      ],
+      [
+        -0.4221794279911329,
+        -22.21728434283314,
+        -40.26365277486028,
+        -54.4069700690277,
+        -65.363783036112
+      ],
+      [
+        -0.24681258867173922,
+        -19.71003253112437,
+        -35.48558683210219,
+        -48.25954424826183,
+        -58.59118657607705
+      ]
+    ],
+    "side2": [
+      [
+        0.7352958370845565,
+        -24.033129760131693,
+        -47.259590107834974,
+        -67.82163477509407,
+        -83.67957333229805
+      ],
+      [
+        0.4221794279911329,
+        -18.839848918904075,
+        -36.4037265760842,
+        -52.11513888850441,
+        -64.76066956755322
+      ],
+      [
+        0.24681258867173922,
+        -17.735531821750456,
+        -33.22901459281771,
+        -46.91970448118667,
+        -58.23859716368885
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "manufacturing_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Manufacturing demo | planar endwall turbine",
+    "units": "mm",
+    "blade_count": 3,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        90.0
+      ],
+      [
+        0.0,
+        70.0
+      ],
+      [
+        0.0,
+        45.0
+      ],
+      [
+        0.0,
+        25.0
+      ]
+    ],
+    "shroud": [
+      [
+        20.0,
+        90.0
+      ],
+      [
+        20.0,
+        70.0
+      ],
+      [
+        20.0,
+        45.0
+      ],
+      [
+        20.0,
+        25.0
+      ]
+    ],
+    "beta": [
+      [
+        -30.0,
+        -25.0,
+        -20.0,
+        -15.0,
+        -10.0
+      ],
+      [
+        -30.0,
+        -25.0,
+        -20.0,
+        -15.0,
+        -10.0
+      ],
+      [
+        -30.0,
+        -25.0,
+        -20.0,
+        -15.0,
+        -10.0
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        10.0,
+        14.0,
+        5.0,
+        -10.0
+      ],
+      [
+        0.0,
+        10.0,
+        12.0,
+        3.0,
+        -15.0
+      ],
+      [
+        0.0,
+        7.0,
+        9.0,
+        0.0,
+        -20.0
+      ]
+    ],
+    "thickness": [
+      [
+        2.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        2.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        2.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 33,
+    "span_samples": 7,
+    "machine": "turbine",
+    "configuration": "radial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0.05,
+        0.05
+      ],
+      "te": [
+        0.95,
+        0.95
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": false,
+      "example_only": true,
+      "flow_m3s": 0.025,
+      "speed_rpm": 1500.0,
+      "head_m": 15.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.2807493196141034,
+        12.613831033275643,
+        19.77091748542376,
+        11.672136038788452,
+        -31.117515355700796
+      ],
+      [
+        -0.2506690353697351,
+        9.860861578484478,
+        14.036109274577917,
+        6.073333661767763,
+        -22.53938234180379
+      ],
+      [
+        -0.2055486090031828,
+        7.632639219733388,
+        9.891390728747227,
+        3.133385642322154,
+        -15.440955880064779
+      ]
+    ],
+    "side2": [
+      [
+        0.2807493196141034,
+        15.586698589265966,
+        24.614032432944683,
+        16.21417725150423,
+        -29.659077331731424
+      ],
+      [
+        0.2506690353697351,
+        12.452670662217628,
+        17.9205689025835,
+        9.23448011766196,
+        -21.615256865786332
+      ],
+      [
+        0.2055486090031828,
+        9.709003100522573,
+        12.782623910330459,
+        5.257206001730505,
+        -14.853674140055686
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": true,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.15,
+          0.15
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.15,
+        "shroud_mm": 0.15
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "francis_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Francis turbine | example geometry",
+    "units": "mm",
+    "blade_count": 13,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        95.0,
+        135.0
+      ],
+      [
+        95.0,
+        95.0
+      ],
+      [
+        60.0,
+        60.0
+      ],
+      [
+        12.0,
+        48.0
+      ]
+    ],
+    "shroud": [
+      [
+        23.0,
+        135.0
+      ],
+      [
+        23.0,
+        128.0
+      ],
+      [
+        16.0,
+        124.0
+      ],
+      [
+        0.0,
+        126.0
+      ]
+    ],
+    "beta": [
+      [
+        -16.8,
+        -17.85,
+        -21.0,
+        -27.3,
+        -37.8
+      ],
+      [
+        -16.8,
+        -27.19,
+        -35.69,
+        -44.19,
+        -54.57
+      ],
+      [
+        -16.8,
+        -40.32,
+        -54.43,
+        -61.49,
+        -63.84
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -4.3953,
+        -11.0593,
+        -23.1832,
+        -47.6228
+      ],
+      [
+        0.0,
+        -3.2175,
+        -8.9539,
+        -18.7755,
+        -35.842
+      ],
+      [
+        0.0,
+        -1.2139,
+        -3.9225,
+        -9.4363,
+        -18.7338
+      ]
+    ],
+    "thickness": [
+      [
+        4.0,
+        7.0,
+        7.5,
+        5.0,
+        2.0
+      ],
+      [
+        4.0,
+        6.5,
+        7.0,
+        4.5,
+        2.0
+      ],
+      [
+        4.0,
+        6.0,
+        6.0,
+        4.0,
+        2.0
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "turbine",
+    "configuration": "mixed",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": true,
+      "example_only": true,
+      "flow_m3s": 0.25,
+      "speed_rpm": 1000.0,
+      "head_m": 20.0,
+      "eta_h": 0.92,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        0.9,
+        0.9
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.809,
+        -6.1713,
+        -13.5036,
+        -25.25,
+        -48.563
+      ],
+      [
+        -0.8089,
+        -4.5884,
+        -10.4477,
+        -19.7097,
+        -36.1985
+      ],
+      [
+        -0.8087,
+        -2.1658,
+        -4.5774,
+        -9.7912,
+        -18.9015
+      ]
+    ],
+    "side2": [
+      [
+        0.816,
+        -2.5836,
+        -8.5539,
+        -21.0824,
+        -46.6757
+      ],
+      [
+        0.8159,
+        -1.8112,
+        -7.4034,
+        -17.8167,
+        -35.4817
+      ],
+      [
+        0.8157,
+        -0.2322,
+        -3.2437,
+        -9.0744,
+        -18.5649
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "propeller_turbine": {
+    "schema_version": "0.3.0",
+    "name": "Propeller turbine, fixed blade angle | example geometry",
+    "units": "mm",
+    "blade_count": 5,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        70.0
+      ],
+      [
+        23.0,
+        70.0
+      ],
+      [
+        47.0,
+        70.0
+      ],
+      [
+        70.0,
+        70.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        200.0
+      ],
+      [
+        23.0,
+        200.0
+      ],
+      [
+        47.0,
+        200.0
+      ],
+      [
+        70.0,
+        200.0
+      ]
+    ],
+    "beta": [
+      [
+        28.99,
+        3.11,
+        -19.07,
+        -35.34,
+        -44.95
+      ],
+      [
+        -21.88,
+        -33.69,
+        -43.81,
+        -51.24,
+        -55.62
+      ],
+      [
+        -48.25,
+        -53.25,
+        -57.55,
+        -60.69,
+        -62.55
+      ],
+      [
+        -60.11,
+        -62.62,
+        -64.77,
+        -66.35,
+        -67.28
+      ],
+      [
+        -66.58,
+        -68.02,
+        -69.25,
+        -70.15,
+        -70.68
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        4.0794,
+        1.9213,
+        -5.7234,
+        -17.992
+      ],
+      [
+        0.0,
+        -5.1854,
+        -13.1695,
+        -24.041,
+        -37.2788
+      ],
+      [
+        0.0,
+        -9.0779,
+        -19.9524,
+        -32.5038,
+        -46.2353
+      ],
+      [
+        0.0,
+        -10.9279,
+        -23.1322,
+        -36.4126,
+        -50.3473
+      ],
+      [
+        0.0,
+        -11.9367,
+        -24.8411,
+        -38.4914,
+        -52.528
+      ]
+    ],
+    "thickness": [
+      [
+        5.0,
+        13.0,
+        14.0,
+        9.0,
+        2.5
+      ],
+      [
+        4.25,
+        10.5,
+        11.25,
+        7.5,
+        2.25
+      ],
+      [
+        3.5,
+        8.0,
+        8.5,
+        6.0,
+        2.0
+      ],
+      [
+        3.0,
+        6.25,
+        6.75,
+        4.75,
+        1.75
+      ],
+      [
+        2.5,
+        4.5,
+        5.0,
+        3.5,
+        1.5
+      ]
+    ],
+    "stacking": [
+      -1.92,
+      13.17,
+      19.95,
+      23.13,
+      24.84
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "turbine",
+    "configuration": "axial",
+    "layers": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": true,
+      "example_only": true,
+      "flow_m3s": 0.5,
+      "speed_rpm": 650.0,
+      "head_m": 4.0,
+      "eta_h": 0.9,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "turbine_exit_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        0.95,
+        0.95
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -1.3573,
+        -0.8147,
+        -3.478,
+        -8.7221,
+        -18.7089
+      ],
+      [
+        -0.9858,
+        -7.5669,
+        -15.4375,
+        -25.3532,
+        -37.6329
+      ],
+      [
+        -0.4817,
+        -10.0876,
+        -20.9203,
+        -33.1273,
+        -46.4308
+      ],
+      [
+        -0.254,
+        -11.4188,
+        -23.6243,
+        -36.7385,
+        -50.4629
+      ],
+      [
+        -0.1421,
+        -12.1778,
+        -25.0948,
+        -38.6617,
+        -52.599
+      ]
+    ],
+    "side2": [
+      [
+        1.42,
+        9.2636,
+        7.3205,
+        -2.7794,
+        -17.2794
+      ],
+      [
+        1.0035,
+        -2.761,
+        -10.9016,
+        -22.7361,
+        -36.9254
+      ],
+      [
+        0.4844,
+        -8.0632,
+        -18.9846,
+        -31.8815,
+        -46.0399
+      ],
+      [
+        0.2545,
+        -10.4363,
+        -22.64,
+        -36.0868,
+        -50.2318
+      ],
+      [
+        0.1421,
+        -11.6954,
+        -24.5873,
+        -38.3212,
+        -52.4569
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "axial_fan": {
+    "schema_version": "0.3.0",
+    "name": "Low-pressure axial fan | example geometry",
+    "units": "mm",
+    "blade_count": 8,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        112.5
+      ],
+      [
+        17.0,
+        112.5
+      ],
+      [
+        33.0,
+        112.5
+      ],
+      [
+        50.0,
+        112.5
+      ]
+    ],
+    "shroud": [
+      [
+        8.0,
+        250.0
+      ],
+      [
+        19.0,
+        250.0
+      ],
+      [
+        31.0,
+        250.0
+      ],
+      [
+        42.0,
+        250.0
+      ]
+    ],
+    "beta": [
+      [
+        -59.11,
+        -54.68,
+        -50.24,
+        -46.54,
+        -44.32
+      ],
+      [
+        -65.38,
+        -63.4,
+        -61.42,
+        -59.77,
+        -58.78
+      ],
+      [
+        -69.63,
+        -68.59,
+        -67.54,
+        -66.67,
+        -66.15
+      ],
+      [
+        -72.67,
+        -72.05,
+        -71.43,
+        -70.92,
+        -70.61
+      ],
+      [
+        -74.93,
+        -74.54,
+        -74.15,
+        -73.82,
+        -73.62
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -9.857,
+        -18.0818,
+        -25.1749,
+        -31.6621
+      ],
+      [
+        0.0,
+        -9.4031,
+        -17.9518,
+        -25.8664,
+        -33.4311
+      ],
+      [
+        0.0,
+        -8.6989,
+        -16.9396,
+        -24.7907,
+        -32.3827
+      ],
+      [
+        0.0,
+        -7.8998,
+        -15.5867,
+        -23.0223,
+        -30.2157
+      ],
+      [
+        0.0,
+        -7.0592,
+        -14.0861,
+        -20.9443,
+        -27.5375
+      ]
+    ],
+    "thickness": [
+      [
+        1.5,
+        6.0,
+        6.5,
+        4.0,
+        1.2
+      ],
+      [
+        1.45,
+        5.5,
+        6.0,
+        3.75,
+        1.2
+      ],
+      [
+        1.4,
+        5.0,
+        5.5,
+        3.5,
+        1.2
+      ],
+      [
+        1.3,
+        4.5,
+        5.0,
+        3.25,
+        1.1
+      ],
+      [
+        1.2,
+        4.0,
+        4.5,
+        3.0,
+        1.0
+      ]
+    ],
+    "stacking": [
+      18.08,
+      17.95,
+      16.94,
+      15.59,
+      14.09
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "axial",
+    "layers": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": true,
+      "example_only": true,
+      "flow_m3s": 1.6,
+      "speed_rpm": 1450.0,
+      "head_m": 9.9,
+      "eta_h": 0.8,
+      "rho_kgm3": 1.2,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        1.0,
+        1.0
+      ],
+      "incidence_target_deg": 0.0,
+      "deviation_target_deg": 0.0
+    },
+    "side1": [
+      [
+        -0.1957,
+        -10.738,
+        -19.1402,
+        -25.8742,
+        -31.8773
+      ],
+      [
+        -0.1178,
+        -9.8831,
+        -18.5116,
+        -26.2345,
+        -33.5521
+      ],
+      [
+        -0.077,
+        -8.9874,
+        -17.2717,
+        -25.0097,
+        -32.4594
+      ],
+      [
+        -0.0514,
+        -8.084,
+        -15.7983,
+        -23.1634,
+        -30.2642
+      ],
+      [
+        -0.0357,
+        -7.1813,
+        -14.227,
+        -21.0401,
+        -27.5698
+      ]
+    ],
+    "side2": [
+      [
+        0.1959,
+        -8.9737,
+        -17.0233,
+        -24.4776,
+        -31.4472
+      ],
+      [
+        0.1178,
+        -8.9227,
+        -17.392,
+        -25.4985,
+        -33.3102
+      ],
+      [
+        0.077,
+        -8.4104,
+        -16.6075,
+        -24.5716,
+        -32.3061
+      ],
+      [
+        0.0515,
+        -7.7155,
+        -15.3752,
+        -22.8811,
+        -30.1672
+      ],
+      [
+        0.0358,
+        -6.937,
+        -13.9453,
+        -20.8485,
+        -27.5052
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "inducer": {
+    "schema_version": "0.3.0",
+    "name": "Pump inducer, no cavitation model | example geometry",
+    "units": "mm",
+    "blade_count": 3,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        20.0
+      ],
+      [
+        22.0,
+        20.0
+      ],
+      [
+        44.0,
+        24.0
+      ],
+      [
+        66.0,
+        28.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        66.0
+      ],
+      [
+        22.0,
+        66.0
+      ],
+      [
+        44.0,
+        66.0
+      ],
+      [
+        66.0,
+        66.0
+      ]
+    ],
+    "beta": [
+      [
+        -63.33,
+        -63.17,
+        -62.72,
+        -62.19,
+        -61.81
+      ],
+      [
+        -70.84,
+        -70.52,
+        -69.56,
+        -68.44,
+        -67.65
+      ],
+      [
+        -74.53,
+        -74.21,
+        -73.25,
+        -72.14,
+        -71.34
+      ],
+      [
+        -76.7,
+        -76.42,
+        -75.57,
+        -74.58,
+        -73.88
+      ],
+      [
+        -78.13,
+        -77.89,
+        -77.17,
+        -76.32,
+        -75.71
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -92.8836,
+        -179.5835,
+        -256.9499,
+        -325.1065
+      ],
+      [
+        0.0,
+        -85.3813,
+        -165.66,
+        -237.9698,
+        -302.9518
+      ],
+      [
+        0.0,
+        -78.6094,
+        -153.0056,
+        -220.845,
+        -282.9681
+      ],
+      [
+        0.0,
+        -72.7156,
+        -142.0479,
+        -206.0735,
+        -265.6998
+      ],
+      [
+        0.0,
+        -67.6236,
+        -132.6033,
+        -193.4059,
+        -250.8511
+      ]
+    ],
+    "thickness": [
+      [
+        1.5,
+        4.5,
+        5.5,
+        5.0,
+        2.0
+      ],
+      [
+        1.35,
+        3.75,
+        4.65,
+        4.2,
+        1.75
+      ],
+      [
+        1.2,
+        3.0,
+        3.8,
+        3.4,
+        1.5
+      ],
+      [
+        1.1,
+        2.5,
+        3.1,
+        2.8,
+        1.25
+      ],
+      [
+        1.0,
+        2.0,
+        2.4,
+        2.2,
+        1.0
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "axial",
+    "layers": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": true,
+      "example_only": true,
+      "flow_m3s": 0.03,
+      "speed_rpm": 2900.0,
+      "head_m": 4.0,
+      "eta_h": 0.65,
+      "rho_kgm3": 1000.0,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "forced_vortex",
+      "open_area_fraction": [
+        1.0,
+        0.9
+      ],
+      "incidence_target_deg": -5.0,
+      "deviation_target_deg": -3.0
+    },
+    "side1": [
+      [
+        -0.9643,
+        -95.6208,
+        -182.5145,
+        -259.1896,
+        -325.8636
+      ],
+      [
+        -0.4029,
+        -86.4809,
+        -166.9614,
+        -239.0592,
+        -303.3665
+      ],
+      [
+        -0.2132,
+        -79.1427,
+        -153.6796,
+        -221.4353,
+        -283.2178
+      ],
+      [
+        -0.133,
+        -73.021,
+        -142.4357,
+        -206.4285,
+        -265.8566
+      ],
+      [
+        -0.0893,
+        -67.8049,
+        -132.8294,
+        -193.6203,
+        -250.9496
+      ]
+    ],
+    "side2": [
+      [
+        0.9643,
+        -90.0759,
+        -176.4787,
+        -254.5436,
+        -324.3237
+      ],
+      [
+        0.4029,
+        -84.2669,
+        -164.3154,
+        -236.8334,
+        -302.5283
+      ],
+      [
+        0.2132,
+        -78.072,
+        -152.3183,
+        -220.2394,
+        -282.7149
+      ],
+      [
+        0.133,
+        -72.4087,
+        -141.6553,
+        -205.7127,
+        -265.5415
+      ],
+      [
+        0.0893,
+        -67.4416,
+        -132.3754,
+        -193.1893,
+        -250.7521
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general"
+  },
+  "centrifugal_compressor": {
+    "schema_version": "0.3.0",
+    "name": "Centrifugal compressor | example geometry",
+    "units": "mm",
+    "blade_count": 7,
+    "mode": "beta",
+    "extensions": [
+      12.0,
+      15.0
+    ],
+    "hub": [
+      [
+        0.0,
+        16.0
+      ],
+      [
+        36.0,
+        16.0
+      ],
+      [
+        50.0,
+        38.0
+      ],
+      [
+        50.0,
+        80.0
+      ]
+    ],
+    "shroud": [
+      [
+        0.0,
+        45.0
+      ],
+      [
+        22.0,
+        45.0
+      ],
+      [
+        39.5,
+        52.0
+      ],
+      [
+        39.5,
+        80.0
+      ]
+    ],
+    "beta": [
+      [
+        -27.55,
+        -16.8,
+        -18.79,
+        -27.98,
+        -41.76
+      ],
+      [
+        -45.49,
+        -34.15,
+        -30.93,
+        -34.28,
+        -41.76
+      ],
+      [
+        -55.92,
+        -50.97,
+        -46.01,
+        -42.89,
+        -41.76
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        -30.5212,
+        -44.8771,
+        -57.6182,
+        -74.4661
+      ],
+      [
+        0.0,
+        -29.3038,
+        -45.6405,
+        -58.7006,
+        -73.4906
+      ],
+      [
+        0.0,
+        -26.5559,
+        -44.8686,
+        -58.4473,
+        -71.3949
+      ]
+    ],
+    "thickness": [
+      [
+        1.0,
+        2.2,
+        2.6,
+        2.2,
+        1.4
+      ],
+      [
+        0.7,
+        1.5,
+        1.8,
+        1.6,
+        1.1
+      ],
+      [
+        0.5,
+        0.9,
+        1.1,
+        1.1,
+        0.9
+      ]
+    ],
+    "stacking": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chord_samples": 49,
+    "span_samples": 9,
+    "machine": "pump",
+    "configuration": "radial",
+    "layers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "angle_curve": "pchip",
+    "thickness_curve": "pchip",
+    "meridional_types": {
+      "hub": "bezier",
+      "shroud": "bezier"
+    },
+    "span_method": "general",
+    "thickness_mode": "normal3d",
+    "thickness_law": "points",
+    "naca_ratio": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "cuts": {
+      "le": [
+        0,
+        0
+      ],
+      "te": [
+        1,
+        1
+      ]
+    },
+    "edges": {
+      "le": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      },
+      "te": {
+        "type": "square",
+        "ratio": [
+          1,
+          1
+        ]
+      }
+    },
+    "splitters": [
+      {
+        "name": "Splitter 1",
+        "pitch_fraction": 0.5,
+        "le": [
+          0.3,
+          0.3
+        ],
+        "te": [
+          1.0,
+          1.0
+        ],
+        "thickness_scale": 1.0,
+        "angle_offset_deg": 0.0,
+        "independent": false,
+        "beta": [
+          [
+            -27.55,
+            -16.8,
+            -18.79,
+            -27.98,
+            -41.76
+          ],
+          [
+            -45.49,
+            -34.15,
+            -30.93,
+            -34.28,
+            -41.76
+          ],
+          [
+            -55.92,
+            -50.97,
+            -46.01,
+            -42.89,
+            -41.76
+          ]
+        ],
+        "theta": [
+          [
+            0.0,
+            -30.5212,
+            -44.8771,
+            -57.6182,
+            -74.4661
+          ],
+          [
+            0.0,
+            -29.3038,
+            -45.6405,
+            -58.7006,
+            -73.4906
+          ],
+          [
+            0.0,
+            -26.5559,
+            -44.8686,
+            -58.4473,
+            -71.3949
+          ]
+        ],
+        "thickness": [
+          [
+            1.0,
+            2.2,
+            2.6,
+            2.2,
+            1.4
+          ],
+          [
+            0.7,
+            1.5,
+            1.8,
+            1.6,
+            1.1
+          ],
+          [
+            0.5,
+            0.9,
+            1.1,
+            1.1,
+            0.9
+          ]
+        ]
+      }
+    ],
+    "point_distribution": "cosine",
+    "design_point": {
+      "enabled": true,
+      "example_only": true,
+      "flow_m3s": 0.57160769800148,
+      "speed_rpm": 42000.0,
+      "head_m": 6467.481594766274,
+      "eta_h": 0.82,
+      "rho_kgm3": 1.2246161177454742,
+      "gravity_ms2": 9.80665,
+      "closure": "pump_inlet_swirl",
+      "swirl_le_ms": 0.0,
+      "swirl_te_ms": 0.0,
+      "swirl_law": "free_vortex",
+      "open_area_fraction": [
+        0.95,
+        0.9
+      ],
+      "incidence_target_deg": -4.0,
+      "deviation_target_deg": -13.0
+    },
+    "side1": [
+      [
+        -1.5883,
+        -33.5346,
+        -47.0797,
+        -58.6912,
+        -74.841
+      ],
+      [
+        -0.4616,
+        -30.3663,
+        -46.6778,
+        -59.3445,
+        -73.7732
+      ],
+      [
+        -0.1785,
+        -26.9042,
+        -45.2839,
+        -58.7962,
+        -71.6078
+      ]
+    ],
+    "side2": [
+      [
+        1.5883,
+        -27.5381,
+        -42.715,
+        -56.5652,
+        -74.0954
+      ],
+      [
+        0.4616,
+        -28.2451,
+        -44.614,
+        -58.0648,
+        -73.2104
+      ],
+      [
+        0.1785,
+        -26.2084,
+        -44.4556,
+        -58.1012,
+        -71.1834
+      ]
+    ],
+    "manufacturing": {
+      "pressure_side": "side1",
+      "te_cut": {
+        "enabled": false,
+        "cut_side": "side1",
+        "cutback_fraction": 0.12,
+        "land_mm": [
+          0.1,
+          0.1
+        ]
+      },
+      "fillets": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      },
+      "endwalls": {
+        "hub_thickness_mm": 5.0,
+        "shroud_thickness_mm": 5.0
+      },
+      "clearance": {
+        "hub_mm": 0.0,
+        "shroud_mm": 0.0
+      }
+    },
+    "trim_profiles": {
+      "enabled": false,
+      "spans": [
+        0.0,
+        1.0
+      ],
+      "le": [
+        0.0,
+        0.0
+      ],
+      "te": [
+        1.0,
+        1.0
+      ],
+      "curve": "pchip"
+    },
+    "surface_method": "general",
+    "gas": {
+      "t01_k": 288.15,
+      "cp_jkgk": 1005.0,
+      "gamma": 1.4
+    }
+  }
+}

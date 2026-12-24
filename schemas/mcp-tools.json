@@ -1,0 +1,1805 @@
+{
+  "app_version": "0.1.0",
+  "tools": [
+    {
+      "name": "blade_presets",
+      "description": "Read available seed designs and exact angle/thickness conventions. No aerodynamic validity is implied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_create",
+      "description": "Create an immutable design from one of the example geometry seeds (pumps, turbines, fans, inducers, compressors). Returns full design and content hash.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset_name": {
+            "type": "string",
+            "enum": [
+              "radial_pump",
+              "mixed_flow",
+              "axial_turbine",
+              "radial_turbine",
+              "mixed_turbine",
+              "axial_pump",
+              "manufacturing_turbine",
+              "francis_turbine",
+              "propeller_turbine",
+              "axial_fan",
+              "inducer",
+              "centrifugal_compressor"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_get",
+      "description": "Read a design by its exact ID; required before modifying an existing design.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_patch",
+      "description": "Apply checked replace operations to a new immutable design. Original remains unchanged. Each path is an exact JSON pointer, e.g. /beta/2/4.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "value": {}
+              },
+              "required": [
+                "path",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_validate",
+      "description": "Run geometric parameter checks only. Not a CAD solid certificate, collision proof or CFD evaluation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_export",
+      "description": "Generate STEP B-rep, re-import and validate; returns paths, solid count, volume, hashes, and preview. fluid is an extended 360-degree passage, no mesh/solver. Export choices periodic_* (one passage) and full_* (360 degrees) write the fluid, the solid or both as named STEP bodies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "blade",
+              "set",
+              "row",
+              "envelope",
+              "assembly",
+              "fluid",
+              "fluid_sector",
+              "periodic_fluid",
+              "periodic_solid",
+              "periodic_both",
+              "full_fluid",
+              "full_solid",
+              "full_both"
+            ]
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_clearance",
+      "description": "Compute CAD minimum distance for same/adjacent unfilleted blade sets. Not a flow-normal throat area or global collision proof.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_compare",
+      "description": "Return exact field differences and geometry screening. Never ranks hydraulic performance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "first_id": {
+            "type": "string"
+          },
+          "second_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_id",
+          "second_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_triangles",
+      "description": "Calculate assumed incompressible LE/TE velocity triangles from explicit Q,n,H,efficiency and swirl closure. Not achieved performance or CFD. Disabled unless design_point.enabled is true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "blade_fit_edges",
+      "description": "Explicitly change main-blade LE/TE beta to the assumed flow angles minus supplied flow-minus-metal targets. Creates a new immutable design and reports exact changes; other inputs remain unchanged. Requires enabled design point, beta mode and untrimmed main blade.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "design_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_capabilities",
+      "description": "Read limits and integration status. No CFD/surrogate model adapter is configured.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Capabilities",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "project_create",
+      "description": "Create immutable, normalized project from actual design JSON. Do not replace user geometry with a seed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "design": {
+            "additionalProperties": true,
+            "title": "Design",
+            "type": "object"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 3000,
+            "title": "Description",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "design"
+        ],
+        "title": "ProjectInput",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Project Create",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "project_list",
+      "description": "List projects in this workspace.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Project List",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "project_get",
+      "description": "Read full immutable project including design and source/runtime fingerprints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Project Get",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "project_export",
+      "description": "Export checksummed project and study definitions as portable JSON. No native CAD feature tree.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Project Export",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "project_import",
+      "description": "Import checksummed definitions; re-plan under current generator. Does not restore result/cache history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bundle": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "bundle"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Project Import",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_variables",
+      "description": "Read existing scalar geometry paths and unit hints; inspect before creating bindings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Variables",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_preview",
+      "description": "Deterministically preview bounded DOE and rejected/duplicate points, without saving a study. PLANNED is not CAD validity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "spec": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "default": "New study",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "method": {
+                "default": "lhs",
+                "enum": [
+                  "lhs",
+                  "random",
+                  "sobol",
+                  "grid",
+                  "manual"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "samples": {
+                "default": 16,
+                "maximum": 1024,
+                "minimum": 1,
+                "title": "Samples",
+                "type": "integer"
+              },
+              "seed": {
+                "default": 2026,
+                "maximum": 2147483647,
+                "minimum": 0,
+                "title": "Seed",
+                "type": "integer"
+              },
+              "variables": {
+                "items": {
+                  "$ref": "#/$defs/Variable"
+                },
+                "maxItems": 48,
+                "title": "Variables",
+                "type": "array"
+              },
+              "constraints": {
+                "items": {
+                  "$ref": "#/$defs/LinearConstraint"
+                },
+                "maxItems": 64,
+                "title": "Constraints",
+                "type": "array"
+              },
+              "manual_points": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "maxItems": 1024,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Manual Points"
+              },
+              "operating": {
+                "additionalProperties": true,
+                "title": "Operating",
+                "type": "object"
+              },
+              "simulation": {
+                "additionalProperties": true,
+                "title": "Simulation",
+                "type": "object"
+              },
+              "cad": {
+                "$ref": "#/$defs/CadOptions"
+              }
+            },
+            "title": "StudySpec",
+            "type": "object"
+          }
+        },
+        "required": [
+          "project_id",
+          "spec"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "Binding": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 220,
+                "minLength": 2,
+                "pattern": "^/",
+                "title": "Path",
+                "type": "string"
+              },
+              "operation": {
+                "default": "replace",
+                "enum": [
+                  "replace",
+                  "add",
+                  "scale"
+                ],
+                "title": "Operation",
+                "type": "string"
+              },
+              "factor": {
+                "default": 1.0,
+                "title": "Factor",
+                "type": "number"
+              },
+              "offset": {
+                "default": 0.0,
+                "title": "Offset",
+                "type": "number"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "Binding",
+            "type": "object"
+          },
+          "CadOptions": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "default": "blade",
+                "enum": [
+                  "blade",
+                  "set",
+                  "row",
+                  "envelope",
+                  "assembly",
+                  "fluid",
+                  "fluid_sector",
+                  "periodic_fluid",
+                  "periodic_solid",
+                  "periodic_both",
+                  "full_fluid",
+                  "full_solid",
+                  "full_both"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "timeout_seconds": {
+                "default": 180,
+                "maximum": 3600,
+                "minimum": 5,
+                "title": "Timeout Seconds",
+                "type": "integer"
+              }
+            },
+            "title": "CadOptions",
+            "type": "object"
+          },
+          "LinearConstraint": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "coefficients": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "maxProperties": 48,
+                "minProperties": 1,
+                "title": "Coefficients",
+                "type": "object"
+              },
+              "relation": {
+                "default": "le",
+                "enum": [
+                  "le",
+                  "ge",
+                  "eq"
+                ],
+                "title": "Relation",
+                "type": "string"
+              },
+              "rhs": {
+                "title": "Rhs",
+                "type": "number"
+              },
+              "tolerance": {
+                "default": 1e-10,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Tolerance",
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "coefficients",
+              "rhs"
+            ],
+            "title": "LinearConstraint",
+            "type": "object"
+          },
+          "Variable": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "domain": {
+                "default": "geometry",
+                "enum": [
+                  "geometry",
+                  "operating"
+                ],
+                "title": "Domain",
+                "type": "string"
+              },
+              "unit": {
+                "default": "",
+                "maxLength": 32,
+                "title": "Unit",
+                "type": "string"
+              },
+              "kind": {
+                "default": "float",
+                "enum": [
+                  "float",
+                  "int",
+                  "choice"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "low": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Low"
+              },
+              "high": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "High"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    "maxItems": 128,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              },
+              "levels": {
+                "default": 3,
+                "maximum": 64,
+                "minimum": 2,
+                "title": "Levels",
+                "type": "integer"
+              },
+              "bindings": {
+                "items": {
+                  "$ref": "#/$defs/Binding"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "title": "Bindings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "bindings"
+            ],
+            "title": "Variable",
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Study Preview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_create",
+      "description": "Persist reproducible DOE cases. Existing identical study is returned. Does not build CAD or run CFD.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "spec": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "default": "New study",
+                "maxLength": 120,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "method": {
+                "default": "lhs",
+                "enum": [
+                  "lhs",
+                  "random",
+                  "sobol",
+                  "grid",
+                  "manual"
+                ],
+                "title": "Method",
+                "type": "string"
+              },
+              "samples": {
+                "default": 16,
+                "maximum": 1024,
+                "minimum": 1,
+                "title": "Samples",
+                "type": "integer"
+              },
+              "seed": {
+                "default": 2026,
+                "maximum": 2147483647,
+                "minimum": 0,
+                "title": "Seed",
+                "type": "integer"
+              },
+              "variables": {
+                "items": {
+                  "$ref": "#/$defs/Variable"
+                },
+                "maxItems": 48,
+                "title": "Variables",
+                "type": "array"
+              },
+              "constraints": {
+                "items": {
+                  "$ref": "#/$defs/LinearConstraint"
+                },
+                "maxItems": 64,
+                "title": "Constraints",
+                "type": "array"
+              },
+              "manual_points": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "maxItems": 1024,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Manual Points"
+              },
+              "operating": {
+                "additionalProperties": true,
+                "title": "Operating",
+                "type": "object"
+              },
+              "simulation": {
+                "additionalProperties": true,
+                "title": "Simulation",
+                "type": "object"
+              },
+              "cad": {
+                "$ref": "#/$defs/CadOptions"
+              }
+            },
+            "title": "StudySpec",
+            "type": "object"
+          }
+        },
+        "required": [
+          "project_id",
+          "spec"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "Binding": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 220,
+                "minLength": 2,
+                "pattern": "^/",
+                "title": "Path",
+                "type": "string"
+              },
+              "operation": {
+                "default": "replace",
+                "enum": [
+                  "replace",
+                  "add",
+                  "scale"
+                ],
+                "title": "Operation",
+                "type": "string"
+              },
+              "factor": {
+                "default": 1.0,
+                "title": "Factor",
+                "type": "number"
+              },
+              "offset": {
+                "default": 0.0,
+                "title": "Offset",
+                "type": "number"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "title": "Binding",
+            "type": "object"
+          },
+          "CadOptions": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "default": "blade",
+                "enum": [
+                  "blade",
+                  "set",
+                  "row",
+                  "envelope",
+                  "assembly",
+                  "fluid",
+                  "fluid_sector",
+                  "periodic_fluid",
+                  "periodic_solid",
+                  "periodic_both",
+                  "full_fluid",
+                  "full_solid",
+                  "full_both"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "timeout_seconds": {
+                "default": 180,
+                "maximum": 3600,
+                "minimum": 5,
+                "title": "Timeout Seconds",
+                "type": "integer"
+              }
+            },
+            "title": "CadOptions",
+            "type": "object"
+          },
+          "LinearConstraint": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "coefficients": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "maxProperties": 48,
+                "minProperties": 1,
+                "title": "Coefficients",
+                "type": "object"
+              },
+              "relation": {
+                "default": "le",
+                "enum": [
+                  "le",
+                  "ge",
+                  "eq"
+                ],
+                "title": "Relation",
+                "type": "string"
+              },
+              "rhs": {
+                "title": "Rhs",
+                "type": "number"
+              },
+              "tolerance": {
+                "default": 1e-10,
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Tolerance",
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "coefficients",
+              "rhs"
+            ],
+            "title": "LinearConstraint",
+            "type": "object"
+          },
+          "Variable": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "domain": {
+                "default": "geometry",
+                "enum": [
+                  "geometry",
+                  "operating"
+                ],
+                "title": "Domain",
+                "type": "string"
+              },
+              "unit": {
+                "default": "",
+                "maxLength": 32,
+                "title": "Unit",
+                "type": "string"
+              },
+              "kind": {
+                "default": "float",
+                "enum": [
+                  "float",
+                  "int",
+                  "choice"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "low": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Low"
+              },
+              "high": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "High"
+              },
+              "values": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    "maxItems": 128,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Values"
+              },
+              "levels": {
+                "default": 3,
+                "maximum": 64,
+                "minimum": 2,
+                "title": "Levels",
+                "type": "integer"
+              },
+              "bindings": {
+                "items": {
+                  "$ref": "#/$defs/Binding"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "title": "Bindings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "bindings"
+            ],
+            "title": "Variable",
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "title": "Study Create",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_list",
+      "description": "List studies, optional project filter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study List",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_get",
+      "description": "Read current study summary and status counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Get",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_cases",
+      "description": "Read paginated cases; designs omitted by default to limit context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Cases",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_case_get",
+      "description": "Read one case, exact design, operating assumptions, simulation metadata and CAD evidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "study_id",
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Case Get",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_start",
+      "description": "Start a bounded CAD-only subprocess job; return immediately. request_key is idempotent for identical arguments. One job active per workspace. Never launches a solver.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "study_id": {
+            "title": "Study Id",
+            "type": "string"
+          },
+          "request_key": {
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "title": "Request Key",
+            "type": "string"
+          },
+          "max_cases": {
+            "default": 32,
+            "maximum": 1024,
+            "minimum": 1,
+            "title": "Max Cases",
+            "type": "integer"
+          },
+          "retry_failed": {
+            "default": false,
+            "title": "Retry Failed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "study_id",
+          "request_key"
+        ],
+        "title": "StartJob",
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Study Start",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_jobs",
+      "description": "List durable jobs, including across browser/MCP restarts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Jobs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_job_get",
+      "description": "Read durable job status, counters and heartbeat. Does not restart jobs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Job Get",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_cancel",
+      "description": "Request cancellation; terminates current CAD child and preserves committed cases. Poll job for acknowledgement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Cancel",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_recover",
+      "description": "Explicitly fence stale jobs and mark in-flight cases INTERRUPTED. Does not kill unrelated processes; inspect local OS after crashes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stale_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 86400
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Recover",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_events",
+      "description": "Read structured audit events incrementally.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Events",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_bundle",
+      "description": "Write a portable ZIP of parameters, CAD and evidence in this workspace. No arbitrary path access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Bundle",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_result_register",
+      "description": "Register external, user-staged evidence under workspace/incoming. Reports supplied checks, does not execute CFD. Fixtures are never admitted to training manifests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "case_index": {
+                "minimum": 0,
+                "title": "Case Index",
+                "type": "integer"
+              },
+              "source": {
+                "enum": [
+                  "external_cfd",
+                  "fixture"
+                ],
+                "title": "Source",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "solver": {
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Solver",
+                "type": "string"
+              },
+              "solver_version": {
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Solver Version",
+                "type": "string"
+              },
+              "template_digest": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Template Digest",
+                "type": "string"
+              },
+              "metrics": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "title": "Metrics",
+                "type": "object"
+              },
+              "units": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "title": "Units",
+                "type": "object"
+              },
+              "checks": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "minProperties": 1,
+                "title": "Checks",
+                "type": "object"
+              },
+              "files": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "title": "Files",
+                "type": "array"
+              },
+              "notes": {
+                "default": "",
+                "maxLength": 2000,
+                "title": "Notes",
+                "type": "string"
+              }
+            },
+            "required": [
+              "case_index",
+              "source",
+              "status",
+              "solver",
+              "solver_version",
+              "template_digest",
+              "checks"
+            ],
+            "title": "RecordResult",
+            "type": "object"
+          }
+        },
+        "required": [
+          "study_id",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Result Register",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_results",
+      "description": "Read latest registered result per case, including explicit source/quality.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "study_dataset_export",
+      "description": "Export vendor-neutral, geometry-grouped dataset manifest using external PASS evidence only. Fails with no CFD data; not a native surrogate model file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "options": {
+            "additionalProperties": false,
+            "properties": {
+              "seed": {
+                "default": 2026,
+                "maximum": 2147483647,
+                "minimum": 0,
+                "title": "Seed",
+                "type": "integer"
+              },
+              "train_fraction": {
+                "default": 0.7,
+                "exclusiveMaximum": 1,
+                "exclusiveMinimum": 0,
+                "title": "Train Fraction",
+                "type": "number"
+              },
+              "validation_fraction": {
+                "default": 0.15,
+                "exclusiveMaximum": 1,
+                "minimum": 0,
+                "title": "Validation Fraction",
+                "type": "number"
+              }
+            },
+            "title": "DatasetRequest",
+            "type": "object"
+          }
+        },
+        "required": [
+          "study_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Study Dataset Export",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "turboblade://capabilities",
+      "name": "Runtime capabilities",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "turboblade://schemas/study-spec",
+      "name": "Study input schema",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "turboblade://schemas/project",
+      "name": "Project input schema",
+      "mimeType": "application/json"
+    }
+  ],
+  "resource_templates": [
+    {
+      "uriTemplate": "turboblade://project/{id}",
+      "name": "Project",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "turboblade://study/{id}",
+      "name": "Study",
+      "mimeType": "application/json"
+    },
+    {
+      "uriTemplate": "turboblade://job/{id}",
+      "name": "Job",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "plan_blade_study",
+      "description": "A constrained, evidence-preserving DOE/CAD workflow; never fabricate CFD.",
+      "arguments": [
+        {
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "name": "goal",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
