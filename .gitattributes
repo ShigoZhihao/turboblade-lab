@@ -1,2 +1,6 @@
 # TurboBlade_Lab.html is built from web/ by scripts/build_html.py: keep it out of the language statistics and fold it in diffs.
 TurboBlade_Lab.html linguist-generated
+# These files are written by hand. Their long lines make GitHub take them for generated files.
+web/app.js -linguist-generated
+web/plots.js -linguist-generated
+web/study.js -linguist-generated
