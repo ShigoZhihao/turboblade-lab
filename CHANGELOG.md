@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released
+
+- "Learn the basics" is now an interactive course with ten chapters: which machine, how big, side view, velocities, blade-to-blade view, work, blade angles, from numbers to a solid blade, blade count and thickness, and the whole design.
+  Each step, apart from the questions at the end, has a picture, controls, one sentence about the present state, and its sources. The former page is still there as "Terms and figures".
+- New document [References](docs/REFERENCES.md): every paper and book behind the tool and the course, with the page or equation that it uses.
+- The [Engineering model](docs/ENGINEERING_MODEL.md) describes the blade definition and the CAD surfaces in more detail.
+- The command `learn_open` opens a chapter and a step of the course.
+
 ## 0.1.0 – first public release
 
 This is the first public version. It contains these parts.

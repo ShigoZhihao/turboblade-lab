@@ -191,8 +191,8 @@ code,.key{font:11px Consolas,monospace;background:var(--chrome);padding:1px 3px;
 /* The study workspace opens between the top bar and the status bar, so the theme switch stays reachable. */
 body #studyWorkspace{top:44px;bottom:24px}
 /* Learn the basics: a dialog-sized overlay between the top bar and the status bar. */
-.learnhost{position:fixed;z-index:40;top:56px;bottom:36px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 32px));display:flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden}
-.learnhost[hidden]{display:none}.learnhost>.tbl{flex:1;min-width:0;min-height:0;overflow:auto}
+.learnhost{position:fixed;z-index:40;top:56px;bottom:36px;left:50%;transform:translateX(-50%);width:min(1720px,calc(100vw - 32px));display:flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden}
+.learnhost[hidden]{display:none}.learnhost>.tbc{flex:1;min-width:0;min-height:0}@media (max-width:860px){.learnhost{overflow:auto}}.learnhost>.tbl{flex:1;min-width:0;min-height:0;overflow:auto}
 .topbar .study-launch{margin-left:0;flex:none}
 /* Start-up splash: square corners, art from web/brand, live text in the left 430 px. It never blocks the page:
    it hides after the first 3D render, after 2.5 s at most, on Escape or on a click. ?nosplash=1 skips it. */
@@ -266,7 +266,7 @@ body #studyWorkspace{top:44px;bottom:24px}
  <button class="step" data-step="check" title="Check" data-cmd="step_open" data-args="{&quot;step&quot;:&quot;check&quot;}"><i>6</i><b>Check</b><span id="sum_check"></span></button>
  <button class="step" data-step="export" title="Export" data-cmd="step_open" data-args="{&quot;step&quot;:&quot;export&quot;}"><i>7</i><b>Export</b><span id="sum_export"></span></button>
  <span class="gp"></span>
- <button class="step" id="learnBtn" data-cmd="learn_open" data-args="{}" title="Opens the tutorial: meridional view, blade-to-blade view and velocity triangles."><i>?</i><b>Learn the basics</b><span>Guide, views, conventions</span></button>
+ <button class="step" id="learnBtn" data-cmd="learn_open" data-args="{}" title="Opens the course: chapters with pictures that you can move, and the list of terms."><i>?</i><b>Learn the basics</b><span>Course, terms, sources</span></button>
 </nav>
 <aside class="insp inspector" id="inspectorPanel" aria-label="Step inspector">
  <div class="insp-head"><h4 id="stepCount">Step 1 of 7</h4><h3 id="stepTitle">Design point</h3></div>

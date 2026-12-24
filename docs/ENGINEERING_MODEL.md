@@ -12,7 +12,7 @@ Not tested: use on macOS or Linux.
 - All lengths in the design and in the STEP file are in millimetres.
 - The rotor axis is +Z. Positive theta is the right-handed turn from +X to +Y.
 - Meridional coordinates are `(z, r)`. (The meridional plane is the plane that holds the axis and the radius.)
-- The definition coordinate `u` runs from the leading edge (LE) to the trailing edge (TE).
+- The definition coordinate `u` runs from 0 to 1 along the full hub and shroud curves. The leading edge (LE) and the trailing edge (TE) lie at the cut values (section 4). Without cuts, `u = 0` is the LE and `u = 1` is the TE.
 - The span coordinate `v` runs from the hub (0) to the shroud (1).
 - The tool does not reverse the geometry when you change the machine kind or the speed.
 
@@ -29,22 +29,25 @@ Velocity triangles always use the signed meridional angle shown in their header.
 
 - Hub and shroud have 2 to 16 control points `[z, r]`. The curve is a Bezier curve, a natural cubic spline or a piecewise-linear curve.
 - At one parameter `u`, the meridional surface is `P(u, v) = (1 - v) H(u) + v S(u)`. This is a linear map between hub and shroud.
+  With end gaps, the blade uses only the part of the span between the gaps. With the span method `area`, `v` is the fraction of the annulus area, not of the distance.
   It is not a grid of orthogonal lines. It is not a surface of constant mass flow.
 - A geometry screen samples the surface and refuses folds and degenerate cells. The screen is not a proof for the whole surface.
 - A design has 2 to 15 layers (spans). The end layers are at 0 and 1. The distance between two layers is at least 0.001.
 - Beta, theta, side and thickness arrays use 2 to 31 ordered stations along the chord.
   Angles interpolate with a linear law, a natural cubic law, a shape-preserving law (PCHIP) or one Bezier law.
-- The span interpolation is piecewise linear across all layers, or it uses the end layers only for the angle law.
+- The span interpolation is piecewise linear across all layers (`general`, `area`), or it uses the end layers only for the angle law (`endpoints`).
 
 ## 3. Blade definition and thickness
 
-- In beta mode, the tool integrates theta along a dense full meridional definition before it trims the blade. In theta mode, you give theta directly.
+- In beta mode, the tool integrates theta along the full curve before it trims the blade. It uses the trapezoid rule on at least 401 points: each step adds `0.5 (tan(beta_a)/r_a + tan(beta_b)/r_b) dm`.
+  So a cut does not move the part of the blade that stays. In theta mode, you give theta directly and the tool derives beta.
   A stacking angle that depends on the span is added.
 - In direct-sides mode, side 1 has the lower theta and side 2 the higher theta. They are not pressure side and suction side by definition.
-  The side separation must be above 0 and not above 0.5 radians. Splitters are refused in this mode.
+  The side separation must be at least 1e-5 and at most 0.5 radians. Splitters are refused in this mode.
 - Thickness mode `normal3d` offsets half the thickness along a sampled 3-D normal of the camber surface, towards +theta.
   Thickness mode `tangential` offsets the angle by `+/- t / (2 r)`. Then `t` is an arc thickness, not exactly the distance between the sides.
-- The optional NACA four-digit thickness law uses the straight meridional chord:
+- The camber point is `x = r cos(theta)`, `y = r sin(theta)`, `z`. The two sides are `camber + n t/2` and `camber - n t/2`, where `n` is the unit normal of the camber surface.
+- The optional NACA four-digit thickness law uses the straight meridional chord `c` between the two ends of the full curve. Here `x` is the coordinate `u`, times the optional factor `naca_clip` (0.5 to 1):
 
 ```
 t(x) = max(0.02 mm, 10 (t/c) c [0.2969 sqrt(x) - 0.1260 x - 0.3516 x^2 + 0.2843 x^3 - 0.1015 x^4])
@@ -54,9 +57,10 @@ t(x) = max(0.02 mm, 10 (t/c) c [0.2969 sqrt(x) - 0.1260 x - 0.3516 x^2 + 0.2843 
 
 ## 4. Cuts, edges and splitters
 
-- LE and TE cut fractions are set at hub and shroud and interpolate along the span. At least 10 % of the full definition must stay.
+- LE and TE cut fractions are set at hub and shroud and interpolate along the span. Optional trim profiles use 2 to 15 span positions. At least 10 % of the full definition must stay.
 - A square edge keeps its thickness. An elliptical edge adds 13 sampled half-ellipse points. The ellipse is not an exact conic and has no guaranteed smooth join to the sides.
   The tool has no sharp cusp and no cut-off angle.
+- An optional bevel cuts one side near the TE along a straight line and leaves a flat end of a given width.
 - Up to 6 splitters are possible. Each has a pitch phase, its own LE and TE cuts, a thickness factor and an angle offset.
   A dependent splitter uses the angle and thickness laws of the main blade. An independent splitter has its own laws, for all of them together.
 - The local pitch check does not find all overlaps between blades in 3-D. A valid single solid is not proof that the blades do not touch.
@@ -69,14 +73,17 @@ The local pitch margin is a first screen of the parameters. It is not a throat c
 
 ## 6. How the CAD shapes are built
 
-- The side surfaces are B-spline surfaces. They use common isoparametric parameters. The end caps are ruled surfaces.
+- Each side surface is one B-spline surface of degree 3 with continuity C2. It goes through all sampled points (interpolation, not a fit within a tolerance). Most example designs use 49 points along the blade and 9 across the span.
+  Two options change this: a TE bevel splits one side into two surfaces, and the surface method `ruled` uses straight lines from hub to shroud.
+- Both sides use the same parameters, so equal stations on the two sides lie opposite each other. The end faces are ruled surfaces between the edges of the two sides.
+  An elliptical edge has no end face of its own: its points are part of the two sides. If all sections are equal and only shifted, the tool makes a straight extrusion instead.
 - The tool sews the faces with a tolerance of 1e-6 mm and makes solids. The result is a closed solid body, not a mesh.
 - A full row is a group of separate blade solids. It is not a blade fused with a hub.
   The expected number of solids is `Z x (1 + splitters)` for a row and `1 + splitters` for one blade set.
-- The flow envelope is revolved about +Z and extended along its inlet and outlet tangents. Spline curves are rebuilt from 81 samples.
-- The fluid volume is the envelope minus all blades. The blade cutters are made 10 % longer in span. So the fluid walls do not exactly equal the walls of the separate blade solids.
+- The flow envelope is revolved about +Z and extended at the inlet and the outlet in the direction of the end of each wall curve, or with the optional passage regions or the runner cone. Spline curves are rebuilt from 81 samples.
+- The fluid volume is the envelope minus all blades. The blade cutters are made 12 % longer in span at each end that touches a wall. So the fluid walls do not exactly equal the walls of the separate blade solids.
   The tool refuses a result that is invalid or in pieces.
-- A volume gate compares the fluid volume with a second calculation (envelope volume minus the blade volume inside it). The limit is 1e-3 relative.
+- For the six export choices, a volume gate compares the fluid volume with a second calculation (envelope volume minus the blade volume inside it). The limit is 1e-3 relative.
 - For a STEP file, the tool reads the file back. It checks that the shape is valid, the shells are closed, the volume is above zero and the number of solids is right.
   The volume after the round trip must differ by less than 1e-5 relative.
   These checks do not prove the accuracy of the shape, the quality for manufacture, or the import into another tool.
@@ -156,10 +163,20 @@ The model has no slip (you give the deviation target), no losses by type, no sho
 
 Run with the tool code for the compressor example: the work is 77.35 kJ/kg and the hand formula gives the same value. See [Machines](MACHINES.md).
 
-## 8. Sources
+## 8. Blade-to-blade view
 
-- U.S. Bureau of Reclamation, Engineering Monograph No. 20, "Selecting Hydraulic Reaction Turbines" (runner size). Used for the Francis and propeller examples.
-- M. Galvas, NASA TN D-6729 (1972), equation B4 (slip). Used for the compressor example.
-- NASA Glenn Research Center, "Mass Flow Choking". Used for the choking limit.
-- NASA SP-8052, "Liquid Rocket Engine Turbopump Inducers" (inducer design rules).
-- NACA four-digit thickness: the formula in section 3 is the usual thickness law of the NACA four-digit airfoils.
+The view shows one layer. The layer is a surface of revolution. The tool lays it flat with
+
+```
+dm' = dm / r,    dtheta / dm' = tan(beta)
+```
+
+The workbench draws `m'` across and theta up. The course draws theta across and `m'` up, as the sheet looks when you unroll it.
+With equal scales for theta (in radians) and `m'`, this map keeps angles. It does not keep lengths: a true length is `r` times the drawn length.
+The page can also show `m` against theta and `m` against `r theta`. The course "Learn the basics" shows the map step by step.
+
+## 9. Sources
+
+[References](REFERENCES.md) lists every source, the page or equation, and the part of the tool or the step of the course that uses it.
+
+The source closest to the method of this tool is Miller, Oliver, Miller and Tweedt, NASA TM-107262 (1996), "BladeCAD". Two things differ. This tool uses the normal of the 3-D camber surface for the thickness, and it integrates on sampled points.

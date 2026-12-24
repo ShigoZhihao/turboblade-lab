@@ -64,7 +64,7 @@ After a change of the page, also run the page tests. In PowerShell:
 
 ```
 .venv\Scripts\python.exe -m pytest tests/theme_contrast.py
-foreach ($t in 'dock_model','frame_model','learn_content','metrics','report','solid_parity','theme_storage','view3d_clip') { node "tests/$t.js"; if ($LASTEXITCODE) { "FAILED: $t" } }
+foreach ($t in 'course_content','dock_model','frame_model','learn_content','metrics','report','solid_parity','theme_storage','view3d_clip') { node "tests/$t.js"; if ($LASTEXITCODE) { "FAILED: $t" } }
 ```
 
 ### Open the pull request

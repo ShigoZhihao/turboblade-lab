@@ -575,15 +575,20 @@ async function connectBackend(){let h=await api('/api/health');backend=true;$('b
 // The switch targets the opposite of the theme shown at click time (an OS change can come between). Runs before the delegated command handler.
 $('themeSwitch').addEventListener('click',e=>{e.currentTarget.dataset.args=JSON.stringify({mode:TBTheme.mode()==='dark'?'light':'dark'})});
 window.addEventListener('tb-themechange',()=>{render(false);status('Theme: '+TBTheme.mode()+' (geometry unchanged)')});
-// Learn the basics (web/learn.js) in an overlay above the workbench; the status bar stays reachable.
+// Learn the basics in an overlay above the workbench; the status bar stays reachable. It holds one of two screens:
+// the course (web/course.js, web/course_view.js) or the terms and figures (web/learn.js).
 // "Show in the app" closes it and opens the design step of the selected term.
-let learnUi=null;
-function learnState(){return learnUi?learnUi.state():{figure:null,term:null,closed:true}}
-function openLearn(figure,term){if(learnUi){learnUi.show(figure,term);learnUi.element.focus();return learnState()}
+let learnUi=null,coursePlace={}; // coursePlace: where the reader left the course to look up a term
+function learnState(){return Object.assign({figure:null,term:null,chapter:null,step:null,closed:true},learnUi?learnUi.state():{})}
+function closeLearn(){let u=learnUi;learnUi=null;if(u)u.close()}
+function learnClosed(){if(!learnUi)return;$('learnHost').hidden=true;learnUi=null;let b=$('learnBtn');if(b)b.focus()}
+function openCourse(chapter,step,values){closeLearn();let host=$('learnHost');host.hidden=false;learnUi=TBCourse.open(host,{chapter,step,values,onTerms:()=>{let s=learnUi.state();coursePlace={chapter:s.chapter||undefined,step:s.step||undefined,values:learnUi.values()};openLearn('meridional')},onClose:learnClosed});return learnState()}
+function openLearn(figure,term){if(learnUi&&learnUi.state().figure){learnUi.show(figure,term);learnUi.element.focus();return learnState()}
+ closeLearn();
  let host=$('learnHost');host.hidden=false;let ok=flow&&flow.status==='ASSUMED_1D';
  learnUi=TBLearn.open(host,{topic:figure,term,design:clone(d),flow:ok?flow:null,
   onShow:t=>{if(learnUi)learnUi.close();TBCommands.run('step_open',{step:t.step},{source:'gui'})},
-  onClose:()=>{host.hidden=true;learnUi=null;let b=$('learnBtn');if(b)b.focus()}});
+  onCourse:()=>openCourse(coursePlace.chapter,coursePlace.step,coursePlace.values),onClose:learnClosed});
  return learnState()}
 // Page command handlers (web/commands.json, kind "page"). GUI buttons, Ctrl+K, HTTP and MCP
 // all reach the page through these; TurboBladeApp.actions maps old keys onto them.
@@ -727,7 +732,7 @@ TBCommands.register({
  edges_fit_working:a=>{let fitted=H.fit(d);return applyEdit(x=>{Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,B.normalize(fitted))},a.reason||'Applied assumed flow angles to metal endpoints',true)},
  comparison_set:a=>{a.on?legacy.snapshot():legacy.clearCompare();return{on:!!comparison,name:comparison?comparison.name:null}},
  view_spin:a=>{if(a.on&&!isShown('3d'))throw Error('The 3D view is not shown. Run view_open with view "3d" first.');view.setSpin(a.on,spinSign());spinButton();return spinState()},
- learn_open:a=>openLearn(a.figure,a.term),
+ learn_open:a=>a.figure||a.term?openLearn(a.figure,a.term):openCourse(a.chapter,a.step),
  view_set:a=>{if(a.preset)view.view(a.preset);else{let c=a.camera;if(c.px!==undefined||c.py!==undefined)throw NA('view_set','camera pan by command (px, py)');if(c.yaw!==undefined)view.yaw=rad(c.yaw);if(c.el!==undefined)view.pitch=Math.max(-1.48,Math.min(1.48,rad(c.el)));if(c.zoom!==undefined)view.distance=Math.max(3,Math.min(2e5,fitDistance()/c.zoom));view.draw()}return cameraState()},
  view_fit:a=>{let p=a.panel||'3d';if(p==='active'||p==='aux'){let q=activePlot();if(!q)throw Error('No 2D view panel is visible in the view frame');auxPlots[q].fit();return{panel:q}}
   let plot={meridional:merPlot,angle:anglePlot,thickness:thicknessPlot,...auxPlots}[p];if(p==='3d')view.fit();else if(plot)plot.fit();else if(p==='table')throw Error('The table panel has nothing to fit');else throw Error('Panel must be one of: active, meridional, angle, thickness, '+AUX_VIEWS.join(', '));return{panel:p}},

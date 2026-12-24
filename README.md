@@ -3,6 +3,7 @@
 <p align="center">Design turbomachinery blades on your own computer and export them as STEP files.</p>
 <p align="center">
   <a href="#start-in-3-steps">Quick start</a> |
+  <a href="#learn-the-basics">Learn the basics</a> |
   <a href="#documentation">Documentation</a> |
   <a href="CONTRIBUTING.md">Contributing</a> |
   <a href="https://github.com/ShigoZhihao/turboblade-lab/releases">Releases</a>
@@ -37,6 +38,36 @@ Read [Known limitations](docs/KNOWN_LIMITATIONS.md) before you use a shape for r
 
 Tested platform for 0.1.0: Windows 11.
 macOS and Linux are not tested for 0.1.0. The script `start_macos_linux.sh` is included but was not run for this release.
+
+## Learn the basics
+
+New to turbomachinery? The tool has a built-in course. It goes from the job of a pump to a finished blade in ten short chapters.
+You learn with pictures that you can move, not only with text.
+
+![The ten chapters of the course "Learn the basics"](docs/images/learn-the-basics.png)
+
+1. Open the tool. For the course alone you do not need Python: download the ZIP, unzip it, and double-click `TurboBlade_Lab.html`.
+2. Click **Learn the basics** at the bottom left of the page.
+3. Choose a chapter. If the subject is new to you, start with chapter 1.
+4. Move the sliders below the picture. The picture, the plots and the numbers change together. Drag a 3-D picture to turn it. Double-click it to turn it back.
+5. Click **Next** for the next step. Most chapters end with **Check yourself**, a few questions with an answer and a reason.
+
+The steps show their **sources**, with a link and, where possible, the page. [References](docs/REFERENCES.md) lists all of them.
+Click **Terms and figures** to look up a word such as *hub* or *meridional view*. **Course** brings you back to the same step.
+Press Escape to close the course. Your design does not change.
+
+| Chapter | Title |
+|---|---|
+| 1 | Which machine fits the job? |
+| 2 | How big does it get? |
+| 3 | What is the side view of the machine? |
+| 4 | Two observers, two speeds |
+| 5 | Where does the blade-to-blade view come from? |
+| 6 | How does a blade do work? |
+| 7 | How do we choose the blade angles? |
+| 8 | From a few numbers to a solid blade |
+| 9 | How many blades, and how thick? |
+| 10 | All together: design one pump |
 
 ## Example machines
 
@@ -74,6 +105,7 @@ Other agent programs are not tested.
 - [Getting started](docs/GETTING_STARTED.md): install, start, and export your first STEP file.
 - [Machines](docs/MACHINES.md): the example machines and the source of their numbers.
 - [Engineering model](docs/ENGINEERING_MODEL.md): conventions and the equations the tool uses.
+- [References](docs/REFERENCES.md): the papers and books behind the tool, with the page or equation that it uses.
 - [Known limitations](docs/KNOWN_LIMITATIONS.md): what the results do not mean.
 - [Study](docs/STUDY.md): repeatable design-of-experiments runs and CAD jobs.
 - [MCP](docs/MCP.md): control the tool from another program.
@@ -93,7 +125,7 @@ Other agent programs are not tested.
 | `docs/` | Documentation |
 | `examples/` | A study file to start from |
 | `schemas/` | JSON schemas of the study files and the MCP tools, built from the code |
-| `scripts/` | Build scripts for the page and the schemas |
+| `scripts/` | Build scripts for the page, the schemas and the reference list |
 | `tests/` | Tests |
 | `workspace/` | Your saved designs and exports. Git ignores them |
 

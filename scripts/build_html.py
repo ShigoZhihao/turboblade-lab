@@ -45,7 +45,7 @@ def js(value):
 # The command registry is inlined as data before the scripts that read it.
 registry = js(json.loads((web / 'commands.json').read_text(encoding='utf-8')))
 names = ['theme.js', 'presets.js', 'geometry.js', 'hydraulics.js', 'metal.js', 'renderer.js', 'plots.js', 'metrics.js', 'report.js', 'dock.js', 'frame.js',
-         'learn.js', 'commands.js', 'app.js', 'study.js']
+         'learn.js', 'course_refs.js', 'course.js', 'course_design.js', *sorted('course/' + p.name for p in (web / 'course').glob('ch*.js')), 'course_view.js', 'commands.js', 'app.js', 'study.js']
 scripts = ('<script>\nwindow.TB_COMMANDS=' + registry + ';\nwindow.TB_PALETTE=' + js(palette) + ';\nwindow.TB_VERSION='
            + js(version) + ';\n</script>\n'
            + '\n'.join('<script>\n' + (web / n).read_text(encoding='utf-8') + '\n</script>' for n in names))

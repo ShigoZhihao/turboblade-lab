@@ -83,7 +83,7 @@ const T=[
   'More blades lower the load on each blade, but they add wall area and friction. Z and s also set the passage width and the throat.','blade_count'],
  ['throat','blade_to_blade','Throat','Throat',
   'The shortest distance from one blade’s trailing edge to the neighbouring blade.',
-  'In a turbine the throat limits the flow the passage can pass and sets the exit flow direction. This tool does not compute the throat or the throat flow. The figure only shows where the throat is.','blade_count'],
+  'In a turbine the throat limits the flow the passage can pass and sets the exit flow direction. This tool computes a geometric throat width. It does not compute the throat flow. The figure only shows where the throat is.','blade_count'],
  ['U','triangles','U (blade speed)','U: blade speed',
   'The speed of the blade itself, in m/s, in the +θ direction for positive rpm. U = ω·r, with ω = 2πn/60 in rad/s and n in rpm.',
   'U depends only on rpm and radius. It is the first side of the triangle that you know.','design_point'],
@@ -389,7 +389,8 @@ function open(container,opts={}){
  const el=(tag,cls,attrs={},text)=>{const e=doc.createElement(tag);if(cls)e.className=cls;for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
  const rootEl=el('section','tbl',{role:'region','aria-label':'Learn the basics',tabindex:'-1'});
  const head=el('div','tbl-head'),tabs=el('div','',{role:'tablist','aria-label':'Figures'});
- head.append(el('h2','',{},'Learn the basics'),tabs);
+ head.append(el('h2','',{},'Terms and figures'),tabs);
+ if(typeof opts.onCourse==='function'){const b=el('button','',{type:'button'},'Course');b.addEventListener('click',()=>opts.onCourse());head.append(b)}
  const closeBtn=el('button','tbl-close',{type:'button','aria-label':'Close the tutorial (Escape)'},'Close');head.append(closeBtn);
  const src=el('div','tbl-src',{},M.example?'Example values: radial_turbine preset, mid layer. Velocity triangles from its example design point ('+EXAMPLE_FLOW.inputs+').'
   :'Values from the current design'+(M.name?' ('+M.name+')':'')+', mid layer.'+(M.flowSchematic?' Velocity triangles are schematic: enable the design point to see your values.':''));
